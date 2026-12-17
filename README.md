@@ -1,6 +1,6 @@
 # Data Engineering & AI-Ready Data Lab
 
-An **Analytics Engineering-first** hands-on learning lab for designing trustworthy, AI-ready data products, with essential Data Engineering foundations.
+A hands-on learning lab for the complete modern data lifecycle: Data Engineering, Analytics Engineering, AI-ready data systems, agentic workflows, and data and AI governance.
 
 ## Mission
 Learn to design, build, test, explain and govern an end-to-end data product through realistic synthetic cases, using AI as an engineering assistant rather than a substitute for understanding.
@@ -8,9 +8,9 @@ Learn to design, build, test, explain and govern an end-to-end data product thro
 **First user:** the project's author, preparing for Analytics Engineering interviews. **Future users:** learners using a safe public Shiny application and optional local hands-on lab.
 
 ## Focus
-1. Business questions, stakeholder discovery and analytical product design.
-2. SQL, dimensional modeling, dbt, tests, business metrics and semantic layers.
-3. Required engineering foundations: sources, ingestion, incremental pipelines, CDC concepts, idempotency, orchestration and observability.
+1. Business requirements, source systems, ingestion, incremental pipelines, CDC, idempotency, storage, processing, orchestration and observability.
+2. Analytics engineering: SQL, dimensional modeling, dbt, tests, business metrics and data products.
+3. AI-ready data: semantic layers, metadata and governed consumption.
 4. Agentic workflow: investigate → plan → human approval → implement → test → review.
 5. Data and AI readiness: definitions, lineage, ownership, contracts, permissions and auditable AI access.
 
