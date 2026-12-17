@@ -44,4 +44,4 @@ One business question → one synthetic source → ingest → dbt transformation
 - Cybersecurity customer analytics: monthly recurring revenue, customer/contract retention, claims/service operations, business definitions and cross-team metric governance.
 - Energy retail/trading analytics: meter measurements, weather, price data, trade positions and revenue/margin/forecast-quality metrics.
 
-Choose the scenario based on rapid delivery and transferable AE skills, not on maximum resemblance to employer proprietary systems.
+Choose the scenario based on rapid delivery and transferable end-to-end engineering skills, not on maximum resemblance to employer proprietary systems.
