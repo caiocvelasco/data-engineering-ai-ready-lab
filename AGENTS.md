@@ -3,7 +3,7 @@
 Consult `PROJECT_STATE.md` and task-relevant documentation at the start of a new development conversation. The GitHub repository is the source of truth; do not rescan unchanged files without cause.
 
 ## North star
-This is an **Analytics Engineering-first learning project**, not a code-generation demonstration. The first learner wants to independently understand and defend architecture, SQL, dbt, modeling, metrics, quality and governance in interviews.
+This is a **complete end-to-end data systems learning project**, not a code-generation demonstration. The learner must independently understand and defend source systems, ingestion, storage, processing, reliability, orchestration, analytics modeling, semantics, agentic workflows and governance. Personal AE interview preferences must not narrow the platform curriculum.
 
 ## Learning mode
 1. Start from a business question.
