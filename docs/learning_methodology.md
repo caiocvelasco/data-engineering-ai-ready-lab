@@ -1,6 +1,6 @@
 # Learning Methodology
 
-The first student is the author, preparing to work confidently as an Analytics Engineer. The platform is a second-order output of the learning journey.
+The first student is the author, preparing to work confidently across the modern data lifecycle, with a personal preference for Analytics Engineering roles. The platform is a second-order output of the learning journey.
 
 ## Session protocol
 1. **Business problem:** name a real decision, user and success criterion.
@@ -19,7 +19,7 @@ Investigate → plan → human approval → implement → test → review. Keep 
 - Identifying grain, entities, metrics and semantic definitions.
 - Writing and explaining robust SQL and dbt logic.
 - Ensuring data quality, lineage and reproducibility.
-- Choosing proportionate ingestion, storage and orchestration.
+- Designing source extraction, ingestion, CDC, storage, processing and orchestration; explaining reliability and recovery trade-offs.
 - Debugging incidents and discussing performance/cost.
 - Explaining safe AI use and governance.
 - Communicating an architecture and negotiating trade-offs.
