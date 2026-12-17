@@ -6,7 +6,7 @@ Updated: 2026-12-17
 **Phase 0 — foundational planning.** Repository initialized with project documentation; no application, synthetic dataset, executable pipeline, tests or deployment yet.
 
 ## Positioning and decisions
-- **Analytics Engineering first**, with Data Engineering foundations included.
+- **Complete end-to-end data lifecycle**, with neither DE nor AE subordinated to the other. Personal AE interview interests inform optional assessment emphasis, not platform scope.
 - The primary goal is the author's independent understanding and AE interview readiness; a public reusable learning product is a secondary goal.
 - Curriculum progresses across DE foundations, AE/data products, AI-ready semantic context, agentic workflows, and data/AI governance.
 - Agentic development and governance habits are embedded from day one, while advanced topics are taught progressively.
@@ -22,10 +22,10 @@ Updated: 2026-12-17
 
 ## Recently completed
 - Established MVP goals, tracks, learning protocol and architecture documentation.
-- Explicitly prioritized AE with DE foundations; incorporated role-derived interview scenarios.
+- Corrected platform positioning to cover the complete lifecycle; retained role-derived interview scenarios as illustrative benchmarks.
 
 ## Next actions
-1. Select one **business question** for the first synthetic case, based on AE interview relevance and implementation simplicity.
+1. Select one **business question** for the first synthetic case, based on end-to-end learning value, interview relevance and implementation simplicity.
 2. Create a concise case contract (stakeholders, sources, metrics, grain, acceptance tests).
 3. Design a minimal walking-skeleton pipeline, asking the learner to make meaningful decisions and write core logic.
 4. Confirm DuckDB/dbt compatibility and then build one vertical slice.
