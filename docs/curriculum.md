@@ -1,6 +1,6 @@
 # Curriculum — Master Map v0
 
-**Priority:** Analytics Engineering and business decisions; essential DE foundations support them. Sequence is didactic, not a rigid prerequisite chain. Governance and agentic practices appear in each track from day one.
+**Scope:** the complete modern data lifecycle, with substantive DE and AE coverage and no preference between them at platform level. Sequence is didactic, not a rigid prerequisite chain. Governance and agentic practices appear in each track from day one.
 
 | Track | What to master | Working outcome |
 |---|---|---|
@@ -25,10 +25,10 @@ These are reference job descriptions, not proprietary internal architectures. Us
 
 ## Early sequence (proposed)
 1. State the business decision and agree a KPI definition/grain.
-2. Inspect synthetic sources and detect mismatch/quality risks.
-3. Write initial SQL and a dbt model, then tests.
-4. Trace the number from business output back to data.
-5. Add safe ingestion and incremental processing.
+2. Inspect synthetic source systems, contracts and quality risks.
+3. Implement a minimal ingestion and storage flow with reproducibility and validation.
+4. Write initial SQL and a dbt model, then tests; trace the output back to the source.
+5. Revisit ingestion for incremental processing, CDC, idempotency, backfills and orchestration.
 6. Introduce semantic metadata, ownership and agent-assisted changes.
 7. Practice explaining alternatives and failure handling.
 
