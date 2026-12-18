@@ -1,0 +1,6 @@
+---
+title: "Interview Preparation"
+---
+Practice explaining decisions before revealing the assessment criteria. These prompts are generated from the canonical competency map; they are not employer-specific interview questions.
+
+<div data-lab="interview" aria-live="polite">Loading assessment prompts…</div>

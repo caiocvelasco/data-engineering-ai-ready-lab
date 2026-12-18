@@ -1,0 +1,8 @@
+---
+title: "Choose your learning path"
+---
+Follow a guided sequence tailored to your goal. Shared prerequisites and mastery carry across paths.
+
+<div data-lab="paths" aria-live="polite">Loading learning paths…</div>
+
+[Explore all competencies instead](knowledge-map.qmd)

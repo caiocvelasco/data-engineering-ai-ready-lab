@@ -1,0 +1,5 @@
+---
+title: "Your learning journey"
+page-layout: full
+---
+<div data-lab="journey" aria-live="polite">Loading your journey…</div>

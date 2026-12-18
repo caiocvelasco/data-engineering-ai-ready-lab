@@ -1,0 +1,35 @@
+---
+title: "Learn to build data systems."
+grid:
+  body-width: 920px
+---
+::: {.editorial-hero .home-hero}
+**THE DATA ENGINEERING & AI-READY DATA LAB**
+
+From business questions to trustworthy, AI-ready data products. Discover how the disciplines of modern data engineering fit together.
+:::
+
+## The complete data lifecycle {.home-section-title}
+
+```{=html}
+<div class="home-system">
+  <div class="system-band"><strong>Agentic engineering</strong><span>Design · Build · Test · Review</span></div>
+  <div class="system-flow" aria-label="Data lifecycle">
+    <div><small>01</small><strong>Business</strong></div>
+    <div><small>02</small><strong>Sources</strong></div>
+    <div><small>03</small><strong>Ingestion</strong></div>
+    <div><small>04</small><strong>Storage</strong></div>
+    <div><small>05</small><strong>Models</strong></div>
+    <div><small>06</small><strong>Semantics</strong></div>
+    <div><small>07</small><strong>Consumption</strong></div>
+  </div>
+  <div class="system-band"><strong>Data &amp; AI governance</strong><span>Quality · Ownership · Security · Trust</span></div>
+</div>
+```
+
+
+::: {.home-method}
+**Your journey starts here.** Follow the entire lifecycle or specialize in one discipline. Learn step by step through real-world concepts, synthetic business cases and hands-on exercises.
+
+[Choose your learning path](learning-centre.qmd){.btn .btn-primary}
+:::

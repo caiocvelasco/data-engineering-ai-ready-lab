@@ -1,0 +1,6 @@
+---
+title: "Knowledge Map"
+---
+Explore Curriculum v1. Filter competencies by track, mastery level or learning approach. Expand each competency to inspect prerequisites, failure scenarios and assessment objectives.
+
+<div data-lab="explorer" aria-live="polite">Loading competencies…</div>
