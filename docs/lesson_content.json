@@ -1,28 +1,215 @@
 {
   "DE.requirements": {
-    "title": "Start with the business question",
-    "intro": "A reliable pipeline begins with a decision, not a technology. A source contract makes the expectations between producers and consumers explicit.",
+    "title": "From a business question to a data contract",
+    "intro": "You have joined SentinelCloud, a B2B cybersecurity SaaS company selling monthly and annual subscriptions. Your first assignment is to reconcile a disputed business metric.",
+    "scenario": {
+      "title": "A request from the CFO",
+      "quote": "Our Finance dashboard says November Monthly Recurring Revenue was $1.24 million, but Commercial reports $1.31 million. We need one reliable number before the board meeting. Can your data team fix this?",
+      "figures": [
+        {
+          "label": "Finance",
+          "value": "$1.24M"
+        },
+        {
+          "label": "Commercial",
+          "value": "$1.31M"
+        },
+        {
+          "label": "Difference",
+          "value": "$70,000",
+          "tone": "negative"
+        }
+      ]
+    },
+    "flow": [
+      "Business question",
+      "Data requirements",
+      "Data contract",
+      "Engineering system"
+    ],
     "sections": [
       {
-        "heading": "Understand",
-        "text": "A business requirement describes the decision and its intended outcome. A data requirement translates that need into measurable expectations: which records, which grain, how fresh, how complete and who owns them. A source contract records the schema, keys, delivery expectations and what happens when those expectations fail."
+        "heading": "Three different requirements",
+        "text": "A business requirement describes the decision and desired outcome. A data requirement specifies what information is needed, at what grain and freshness. A source contract is an agreement between producer and consumer covering schema, keys, delivery, quality and failure handling."
       },
       {
-        "heading": "See the difference",
-        "text": "A request for a daily revenue dashboard is not yet a contract. A contract might require one record per invoice line, a stable invoice-line identifier, an agreed currency field and delivery by 08:00 UTC. These are illustrative expectations, not the final rules for our case."
+        "heading": "Candidate sources",
+        "items": [
+          "CRM — Signed contracts, customer IDs, prices and effective dates.",
+          "Billing — Invoices, invoice lines and billing periods.",
+          "Product — Service activation and coverage status."
+        ]
       },
       {
-        "heading": "Apply to our case",
-        "text": "Finance and Commercial disagree on monthly recurring revenue at a fictional cybersecurity SaaS company. Before writing SQL, establish which decision the metric supports and whether contracts or invoices represent the relevant business event."
+        "heading": "What is grain?",
+        "text": "Grain describes what one row represents. A customer can have multiple subscriptions.",
+        "tables": [
+          {
+            "caption": "Customers — one row per customer",
+            "columns": [
+              "customer_id",
+              "name"
+            ],
+            "rows": [
+              [
+                "C001",
+                "Acme"
+              ],
+              [
+                "C002",
+                "Globex"
+              ]
+            ]
+          },
+          {
+            "caption": "Subscriptions — one row per subscription",
+            "columns": [
+              "subscription_id",
+              "customer_id",
+              "monthly_price"
+            ],
+            "rows": [
+              [
+                "S001",
+                "C001",
+                "$500"
+              ],
+              [
+                "S002",
+                "C001",
+                "$300"
+              ],
+              [
+                "S003",
+                "C002",
+                "$200"
+              ]
+            ]
+          }
+        ],
+        "takeaway": "Counting subscription rows gives three subscriptions, not three customers."
       },
       {
-        "heading": "Practice",
-        "text": "Draft a short business requirement and a source contract. Identify stakeholders, candidate sources, grain, keys, freshness and three acceptance criteria. Do not settle the MRR formula until you have clarified the business rules."
+        "heading": "What is freshness?",
+        "text": "Freshness describes how up to date the available data is. A refresh timestamp alone does not establish freshness.",
+        "tables": [
+          {
+            "caption": "Example — all times UTC",
+            "columns": [
+              "Event",
+              "Time"
+            ],
+            "rows": [
+              [
+                "Latest complete source cutoff",
+                "06:00"
+              ],
+              [
+                "Delivery due",
+                "08:00"
+              ],
+              [
+                "Dashboard read",
+                "10:00"
+              ]
+            ]
+          }
+        ],
+        "takeaway": "At 10:00 the data is four hours old, even if the dashboard has just refreshed."
       },
       {
-        "heading": "Validate and defend",
-        "text": "Suppose the source delivery is missing at the agreed deadline. How would you detect it, communicate the impact and avoid publishing a misleading metric? Explain your assumptions and alternatives."
+        "heading": "What is a key?",
+        "text": "A key identifies a record at its declared grain. For example, subscription_id identifies a subscription; customer_id can repeat in the subscriptions table."
       }
-    ]
+    ],
+    "practice": {
+      "title": "Investigate the MRR discrepancy",
+      "prompts": [
+        "Describe the CFO's business requirement in one sentence.",
+        "Which source would you investigate first, and why?",
+        "Propose its grain, stable key and delivery deadline.",
+        "Write three testable acceptance criteria and list unresolved assumptions.",
+        "The delivery is missing. How do you detect, communicate and handle it?"
+      ]
+    }
+  },
+  "AE.stakeholders": {
+    "title": "Align stakeholders around a metric",
+    "intro": "The CFO needs predictable recurring revenue. Sales counts signed contracts. Billing trusts issued invoices. All three may be answering different questions.",
+    "sections": [
+      {
+        "heading": "Separate decisions from measures",
+        "text": "A signed contract, an activated subscription, an invoice and a payment are different events. MRR is a normalized recurring revenue measure, not automatically cash collected or accounting revenue."
+      },
+      {
+        "heading": "Investigate the disagreement",
+        "text": "Consider an annual contract worth $12,000, a signed contract starting next month, a one-time setup fee and a cancellation effective mid-month. Which events should affect the November metric? The answer depends on the approved definition."
+      },
+      {
+        "heading": "Interview challenge",
+        "text": "Two teams insist their numbers are correct. How would you establish a shared definition without destroying useful team-specific measures?"
+      }
+    ],
+    "practice": {
+      "title": "Apply what you learned",
+      "prompts": [
+        "Prepare five stakeholder questions.",
+        "Draft metric rules: reporting date, eligibility, annual normalization, currency and exclusions. Mark assumptions.",
+        "How would you reconcile the two totals and resolve disagreement?"
+      ]
+    }
+  },
+  "AG.workflow": {
+    "title": "Work with an AI engineering agent",
+    "intro": "The metric disagreement is now a candidate engineering task. An agent can accelerate investigation, but cannot authorize business definitions.",
+    "flow": [
+      "Investigate",
+      "Specify",
+      "Plan",
+      "Approve",
+      "Implement",
+      "Test",
+      "Review"
+    ],
+    "sections": [
+      {
+        "heading": "Spec-driven development",
+        "text": "SDD makes intended behavior explicit before implementation. A small specification records the problem, constraints, acceptance criteria and unresolved decisions. The plan describes how to implement the approved specification."
+      },
+      {
+        "heading": "Bound the agent's work",
+        "text": "Give the agent relevant schemas, approved rules and synthetic examples. Start with read-only investigation. Require human approval before changes to production data, metric definitions or deployment."
+      }
+    ],
+    "practice": {
+      "title": "Apply what you learned",
+      "prompts": [
+        "Draft agent instructions: allowed inputs, expected output, prohibited actions and evidence.",
+        "Write two acceptance tests.",
+        "What evidence would you require before accepting generated SQL?"
+      ]
+    }
+  },
+  "GOV.ownership": {
+    "title": "Establish ownership and accountability",
+    "intro": "A reliable data product needs named people or roles accountable for its meaning, delivery and use.",
+    "sections": [
+      {
+        "heading": "Separate responsibilities",
+        "text": "A business metric owner approves its definition. A source owner is accountable for the source interface and delivery commitments. A data product owner is accountable for the published product. Engineers implement and operate controls; these roles may overlap in small teams."
+      },
+      {
+        "heading": "Make accountability operational",
+        "text": "Document who approves changes, receives alerts and decides whether a stale or incomplete metric can be published. A named owner without an escalation process is not enough."
+      }
+    ],
+    "practice": {
+      "title": "Apply what you learned",
+      "prompts": [
+        "Assign owners for contracts, billing, metric and dashboard.",
+        "For missed delivery and disputed metric changes, who investigates, approves and is notified?",
+        "Summarize your contract and outstanding decisions."
+      ]
+    }
   }
 }

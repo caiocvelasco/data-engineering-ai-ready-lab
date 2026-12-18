@@ -16,3 +16,11 @@ h1,h2,h3{letter-spacing:-.035em;color:#233b3b}h1{font-size:clamp(2rem,4vw,3.2rem
 .system-band{flex-direction:column;align-items:center;justify-content:center;gap:.1rem;text-align:center;padding:.55rem .85rem}.system-band span{font-size:.78rem}.system-flow>div{min-height:64px;gap:.2rem}
 
 .home-hero{max-width:none}.home-hero p{max-width:none}
+
+/* Guided lesson components */
+.lesson-roadmap{margin-top:1rem;border-top:1px solid #dce3dc;padding-top:.8rem}.lesson-roadmap summary{cursor:pointer;font-size:.85rem;color:#526778}.lesson-scenario{border:1px solid #dce3dc;border-radius:12px;padding:1.25rem;background:#fff;margin:1.4rem 0}.lesson-scenario h3{margin:0 0 .7rem}.lesson-scenario blockquote{color:inherit;border-left:3px solid #087f83;padding-left:1rem;margin:0 0 1rem}.scenario-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem}.scenario-figures>div{background:#edf4ef;border-radius:7px;padding:.75rem;display:flex;flex-direction:column}.scenario-figures span{font-size:.8rem;color:#526778}.scenario-figures strong{font-size:1.35rem;color:#234b49}.lesson-flow{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.2rem 0}.lesson-flow li{border:1px solid #dce3dc;background:#fff;border-radius:7px;padding:.55rem .75rem;font-size:.85rem}.lesson-flow li:not(:last-child)::after{content:" →";color:#087f83}
+
+.scenario-figures strong.scenario-negative{color:#b42318}.lesson-subnav{margin-left:1rem;border-left:1px solid #dce3dc;padding-left:.4rem}.lesson-table-wrap{overflow-x:auto;margin:1rem 0}.lesson-table{width:100%;border-collapse:collapse;font-size:.9rem}.lesson-table caption{caption-side:top;text-align:left;color:#526778;font-weight:600}.lesson-table th,.lesson-table td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid #dce3dc;white-space:nowrap}.lesson-table th{background:#edf4ef}.practice-label{margin:1.3rem 0;font-weight:600}.lesson-body textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #aebfc9;border-radius:7px;padding:.75rem;margin-top:.5rem;background:white;color:#263a3b;font:inherit;font-weight:400;resize:vertical}.lesson-body textarea:focus{outline:2px solid #087f83;outline-offset:2px}
+
+/* Use the available lesson column for explanatory prose. */
+.lesson-body p{max-width:100%}
