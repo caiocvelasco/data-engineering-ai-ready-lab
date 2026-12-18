@@ -1,6 +1,8 @@
 ---
 title: "Learn to build data systems."
+page-layout: full
 ---
+::: {style="max-width: 1180px; margin: 0 auto;"}
 ::: {.editorial-hero .home-hero}
 **THE DATA ENGINEERING & AI-READY DATA LAB**
 
@@ -30,4 +32,6 @@ From business questions to trustworthy, AI-ready data products. Discover how the
 **Your journey starts here.** Follow the entire lifecycle or specialize in one discipline. Learn step by step through real-world concepts, synthetic business cases and hands-on exercises.
 
 [Choose your learning path](learning-centre.qmd){.btn .btn-primary}
+:::
+
 :::
