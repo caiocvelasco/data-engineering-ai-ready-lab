@@ -11,6 +11,7 @@ From business questions to trustworthy, AI-ready data products. Learn the comple
 
 ## One lifecycle. Many ways to learn. {.home-section-title}
 
+```{=html}
 <div class="home-system">
   <div class="system-band"><strong>Agentic engineering</strong><span>Design · Build · Test · Review</span></div>
   <div class="system-flow" aria-label="Data lifecycle">
@@ -24,6 +25,8 @@ From business questions to trustworthy, AI-ready data products. Learn the comple
   </div>
   <div class="system-band"><strong>Data &amp; AI governance</strong><span>Quality · Ownership · Security · Trust</span></div>
 </div>
+```
+
 
 ::: {.home-method}
 **Learn by doing.** Understand → Apply → Practice → Validate → Defend.
