@@ -1,0 +1,1412 @@
+{
+  "version": 1,
+  "status": "approved-initial",
+  "tracks": [
+    {
+      "id": "DE",
+      "title": "Data Engineering",
+      "competencies": [
+        {
+          "id": "DE.requirements",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [],
+          "objective": "Define source contracts and freshness targets",
+          "failure": "Missing source delivery",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Define source contracts and freshness targets",
+            "troubleshoot": "Diagnose and propose recovery for: Missing source delivery",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.relational",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.requirements"
+          ],
+          "objective": "Explain transactions, isolation, keys and indexes",
+          "failure": "Partial transaction",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Explain transactions, isolation, keys and indexes",
+            "troubleshoot": "Diagnose and propose recovery for: Partial transaction",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.python-sql",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [],
+          "objective": "Write tested Python and SQL using Git",
+          "failure": "Incorrect null handling",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Write tested Python and SQL using Git",
+            "troubleshoot": "Diagnose and propose recovery for: Incorrect null handling",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.sources",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.relational"
+          ],
+          "objective": "Compare OLTP, APIs, files, SaaS and logs",
+          "failure": "Malformed source record",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Compare OLTP, APIs, files, SaaS and logs",
+            "troubleshoot": "Diagnose and propose recovery for: Malformed source record",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.extraction",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.sources"
+          ],
+          "objective": "Extract paginated data with retries and rate limits",
+          "failure": "Repeated page",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Extract paginated data with retries and rate limits",
+            "troubleshoot": "Diagnose and propose recovery for: Repeated page",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.batch",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.extraction"
+          ],
+          "objective": "Preserve raw batches and validate manifests",
+          "failure": "Partial batch",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Preserve raw batches and validate manifests",
+            "troubleshoot": "Diagnose and propose recovery for: Partial batch",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.etl",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.batch"
+          ],
+          "objective": "Compare ETL and ELT and transform records",
+          "failure": "Invalid cast",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Compare ETL and ELT and transform records",
+            "troubleshoot": "Diagnose and propose recovery for: Invalid cast",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.incremental",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.batch"
+          ],
+          "objective": "Implement checkpoints, watermarks, upserts and idempotency",
+          "failure": "Crash before checkpoint",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Implement checkpoints, watermarks, upserts and idempotency",
+            "troubleshoot": "Diagnose and propose recovery for: Crash before checkpoint",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.cdc",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "DE.incremental"
+          ],
+          "objective": "Apply ordered inserts, updates, deletes and replays",
+          "failure": "Out-of-order change",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Apply ordered inserts, updates, deletes and replays",
+            "troubleshoot": "Diagnose and propose recovery for: Out-of-order change",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.storage",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.batch"
+          ],
+          "objective": "Compare warehouses, lakes and lakehouses; write Parquet partitions",
+          "failure": "Small files",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Compare warehouses, lakes and lakehouses; write Parquet partitions",
+            "troubleshoot": "Diagnose and propose recovery for: Small files",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.orchestration",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.incremental"
+          ],
+          "objective": "Schedule dependencies, retries and backfills",
+          "failure": "Failed upstream task",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Schedule dependencies, retries and backfills",
+            "troubleshoot": "Diagnose and propose recovery for: Failed upstream task",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.observability",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.orchestration"
+          ],
+          "objective": "Measure freshness, completeness and recovery",
+          "failure": "Silent missing batch",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Measure freshness, completeness and recovery",
+            "troubleshoot": "Diagnose and propose recovery for: Silent missing batch",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.schema",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "DE.batch"
+          ],
+          "objective": "Handle schema evolution and compatibility",
+          "failure": "Renamed column",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Handle schema evolution and compatibility",
+            "troubleshoot": "Diagnose and propose recovery for: Renamed column",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.performance",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "DE.storage"
+          ],
+          "objective": "Read query plans and reason about cost",
+          "failure": "Expensive scan",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Read query plans and reason about cost",
+            "troubleshoot": "Diagnose and propose recovery for: Expensive scan",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.spark",
+          "level": "advanced",
+          "approach": "study",
+          "dependencies": [
+            "DE.performance"
+          ],
+          "objective": "Explain distributed execution, shuffle and skew",
+          "failure": "Skewed partition",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Skewed partition",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.streaming",
+          "level": "advanced",
+          "approach": "simulate",
+          "dependencies": [
+            "DE.cdc"
+          ],
+          "objective": "Explain Kafka, event time and delivery guarantees",
+          "failure": "Late event",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Explain Kafka, event time and delivery guarantees",
+            "troubleshoot": "Diagnose and propose recovery for: Late event",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.cloud",
+          "level": "intermediate",
+          "approach": "study",
+          "dependencies": [
+            "DE.storage"
+          ],
+          "objective": "Compare cloud IAM, networking, CI/CD and infrastructure as code",
+          "failure": "Denied access",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Denied access",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.recovery",
+          "level": "advanced",
+          "approach": "study",
+          "dependencies": [
+            "DE.observability"
+          ],
+          "objective": "Design fault tolerance, backups and recovery objectives",
+          "failure": "Lost storage",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Lost storage",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.platforms",
+          "level": "specialized",
+          "approach": "study",
+          "dependencies": [
+            "DE.cloud"
+          ],
+          "objective": "Compare vendor-specific warehouse operations",
+          "failure": "Resource contention",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Resource contention",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.lakehouse",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "DE.storage"
+          ],
+          "objective": "Explain Delta Lake transaction logs, ACID, merge and time travel; compare Iceberg",
+          "failure": "Concurrent write",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Explain Delta Lake transaction logs, ACID, merge and time travel; compare Iceberg",
+            "troubleshoot": "Diagnose and propose recovery for: Concurrent write",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "DE.databricks",
+          "level": "specialized",
+          "approach": "study",
+          "dependencies": [
+            "DE.lakehouse",
+            "DE.spark"
+          ],
+          "objective": "Explain Databricks compute, workflows, Unity Catalog and medallion trade-offs",
+          "failure": "Failed job",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Failed job",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "AE",
+      "title": "Analytics Engineering & Data Products",
+      "competencies": [
+        {
+          "id": "AE.stakeholders",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.requirements"
+          ],
+          "objective": "Translate decisions into analytical requirements",
+          "failure": "Conflicting KPI requests",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Translate decisions into analytical requirements",
+            "troubleshoot": "Diagnose and propose recovery for: Conflicting KPI requests",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.sql",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "DE.python-sql"
+          ],
+          "objective": "Use joins, aggregates, CTEs and windows",
+          "failure": "Duplicate join",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Use joins, aggregates, CTEs and windows",
+            "troubleshoot": "Diagnose and propose recovery for: Duplicate join",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.profiling",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.sql"
+          ],
+          "objective": "Profile and reconcile data",
+          "failure": "Unexpected null",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Profile and reconcile data",
+            "troubleshoot": "Diagnose and propose recovery for: Unexpected null",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.grain",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.sql"
+          ],
+          "objective": "Declare grain, keys, cardinality and prevent fanout",
+          "failure": "Many-to-many join",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Declare grain, keys, cardinality and prevent fanout",
+            "troubleshoot": "Diagnose and propose recovery for: Many-to-many join",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.normalization",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.grain"
+          ],
+          "objective": "Compare normalized and dimensional designs",
+          "failure": "Update anomaly",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Compare normalized and dimensional designs",
+            "troubleshoot": "Diagnose and propose recovery for: Update anomaly",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.facts",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.normalization"
+          ],
+          "objective": "Design facts, dimensions and conformed dimensions",
+          "failure": "Mixed grain",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Design facts, dimensions and conformed dimensions",
+            "troubleshoot": "Diagnose and propose recovery for: Mixed grain",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.scd",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "AE.facts",
+            "DE.cdc"
+          ],
+          "objective": "Implement SCD1 and SCD2 and point-in-time joins",
+          "failure": "Overlapping validity",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Implement SCD1 and SCD2 and point-in-time joins",
+            "troubleshoot": "Diagnose and propose recovery for: Overlapping validity",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.dbt",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.facts"
+          ],
+          "objective": "Build sources, refs, models, tests and docs",
+          "failure": "Broken dependency",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Build sources, refs, models, tests and docs",
+            "troubleshoot": "Diagnose and propose recovery for: Broken dependency",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.dbt-advanced",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "AE.dbt",
+            "DE.incremental"
+          ],
+          "objective": "Use incremental models, snapshots and macros",
+          "failure": "Missed update",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Use incremental models, snapshots and macros",
+            "troubleshoot": "Diagnose and propose recovery for: Missed update",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.layers",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.dbt"
+          ],
+          "objective": "Separate staging, intermediate and marts",
+          "failure": "Duplicated logic",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Separate staging, intermediate and marts",
+            "troubleshoot": "Diagnose and propose recovery for: Duplicated logic",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.metrics",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.grain"
+          ],
+          "objective": "Define and reconcile KPIs",
+          "failure": "Conflicting totals",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Define and reconcile KPIs",
+            "troubleshoot": "Diagnose and propose recovery for: Conflicting totals",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.products",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.metrics",
+            "AE.dbt"
+          ],
+          "objective": "Define data product ownership, interface and SLA",
+          "failure": "Breaking change",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Define data product ownership, interface and SLA",
+            "troubleshoot": "Diagnose and propose recovery for: Breaking change",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.bi",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.metrics"
+          ],
+          "objective": "Present and interpret metrics",
+          "failure": "Misleading aggregation",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Present and interpret metrics",
+            "troubleshoot": "Diagnose and propose recovery for: Misleading aggregation",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.ci",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.dbt"
+          ],
+          "objective": "Review changes and run regression tests",
+          "failure": "Regression",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Review changes and run regression tests",
+            "troubleshoot": "Diagnose and propose recovery for: Regression",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.optimization",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "AE.sql",
+            "DE.performance"
+          ],
+          "objective": "Optimize analytical queries",
+          "failure": "Slow join",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Optimize analytical queries",
+            "troubleshoot": "Diagnose and propose recovery for: Slow join",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.ml",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "AE.facts"
+          ],
+          "objective": "Design experimentation and ML-ready data without leakage",
+          "failure": "Future information",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Design experimentation and ML-ready data without leakage",
+            "troubleshoot": "Diagnose and propose recovery for: Future information",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.cohorts",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "AE.metrics"
+          ],
+          "objective": "Build cohorts, funnels and retention",
+          "failure": "Changing denominator",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Build cohorts, funnels and retention",
+            "troubleshoot": "Diagnose and propose recovery for: Changing denominator",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.mesh",
+          "level": "advanced",
+          "approach": "study",
+          "dependencies": [
+            "AE.products"
+          ],
+          "objective": "Compare multi-domain data product architectures",
+          "failure": "Ownership gap",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Ownership gap",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AE.domain",
+          "level": "specialized",
+          "approach": "study",
+          "dependencies": [
+            "AE.products"
+          ],
+          "objective": "Adapt models to finance, energy and security",
+          "failure": "Domain-specific reconciliation",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Domain-specific reconciliation",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "SEM",
+      "title": "AI-Ready Data & Semantic Layers",
+      "competencies": [
+        {
+          "id": "SEM.glossary",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.stakeholders"
+          ],
+          "objective": "Define shared vocabulary",
+          "failure": "Ambiguous term",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Define shared vocabulary",
+            "troubleshoot": "Diagnose and propose recovery for: Ambiguous term",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.entities",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.grain"
+          ],
+          "objective": "Specify relationships and safe joins",
+          "failure": "Fanout",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Specify relationships and safe joins",
+            "troubleshoot": "Diagnose and propose recovery for: Fanout",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.models",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "SEM.entities"
+          ],
+          "objective": "Distinguish physical, logical and semantic models",
+          "failure": "Wrong mapping",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Distinguish physical, logical and semantic models",
+            "troubleshoot": "Diagnose and propose recovery for: Wrong mapping",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.aggregation",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.metrics"
+          ],
+          "objective": "Classify additive, semi-additive and non-additive metrics",
+          "failure": "Summed balance",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Classify additive, semi-additive and non-additive metrics",
+            "troubleshoot": "Diagnose and propose recovery for: Summed balance",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.metadata",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.dbt"
+          ],
+          "objective": "Document discovery, metadata and lineage",
+          "failure": "Stale lineage",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Document discovery, metadata and lineage",
+            "troubleshoot": "Diagnose and propose recovery for: Stale lineage",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.contracts",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AE.products"
+          ],
+          "objective": "Define consumer-facing contracts",
+          "failure": "Breaking schema",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Define consumer-facing contracts",
+            "troubleshoot": "Diagnose and propose recovery for: Breaking schema",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.interfaces",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "SEM.models",
+            "SEM.aggregation"
+          ],
+          "objective": "Expose governed query templates",
+          "failure": "Unsupported dimension",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Expose governed query templates",
+            "troubleshoot": "Diagnose and propose recovery for: Unsupported dimension",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.metricflow",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "SEM.interfaces"
+          ],
+          "objective": "Explain MetricFlow and managed semantic APIs",
+          "failure": "Ambiguous join path",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Explain MetricFlow and managed semantic APIs",
+            "troubleshoot": "Diagnose and propose recovery for: Ambiguous join path",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.inputs",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "SEM.metadata"
+          ],
+          "objective": "Compare structured and unstructured AI inputs",
+          "failure": "Untrusted document",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Compare structured and unstructured AI inputs",
+            "troubleshoot": "Diagnose and propose recovery for: Untrusted document",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.rag",
+          "level": "intermediate",
+          "approach": "study",
+          "dependencies": [
+            "SEM.inputs"
+          ],
+          "objective": "Explain retrieval, embeddings and indexing",
+          "failure": "Irrelevant retrieval",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Irrelevant retrieval",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.nlq",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "SEM.interfaces"
+          ],
+          "objective": "Design natural-language analytical access",
+          "failure": "Unauthorized query",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Design natural-language analytical access",
+            "troubleshoot": "Diagnose and propose recovery for: Unauthorized query",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.eval",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "SEM.nlq"
+          ],
+          "objective": "Evaluate generated SQL and numerical answers",
+          "failure": "Plausible wrong answer",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Evaluate generated SQL and numerical answers",
+            "troubleshoot": "Diagnose and propose recovery for: Plausible wrong answer",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.versioning",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "SEM.contracts"
+          ],
+          "objective": "Version metrics and freshness expectations",
+          "failure": "Changed definition",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Version metrics and freshness expectations",
+            "troubleshoot": "Diagnose and propose recovery for: Changed definition",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.graphs",
+          "level": "advanced",
+          "approach": "study",
+          "dependencies": [
+            "SEM.entities"
+          ],
+          "objective": "Explain ontologies, graphs and entity resolution",
+          "failure": "False entity match",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: False entity match",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "SEM.vectors",
+          "level": "specialized",
+          "approach": "study",
+          "dependencies": [
+            "SEM.rag"
+          ],
+          "objective": "Compare vector retrieval infrastructure",
+          "failure": "Stale index",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Stale index",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "AG",
+      "title": "Agentic Engineering",
+      "competencies": [
+        {
+          "id": "AG.workflow",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [],
+          "objective": "Use investigate-plan-approve-build-test-review",
+          "failure": "Unreviewed change",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Use investigate-plan-approve-build-test-review",
+            "troubleshoot": "Diagnose and propose recovery for: Unreviewed change",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.sdd",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AG.workflow"
+          ],
+          "objective": "Write specification, acceptance criteria, plan and tasks before implementation",
+          "failure": "Ambiguous requirement",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Write specification, acceptance criteria, plan and tasks before implementation",
+            "troubleshoot": "Diagnose and propose recovery for: Ambiguous requirement",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.decompose",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AG.sdd"
+          ],
+          "objective": "Decompose work into bounded tasks",
+          "failure": "Scope creep",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Decompose work into bounded tasks",
+            "troubleshoot": "Diagnose and propose recovery for: Scope creep",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.context",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AG.workflow"
+          ],
+          "objective": "Use repository instructions and scoped context",
+          "failure": "Stale instructions",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Use repository instructions and scoped context",
+            "troubleshoot": "Diagnose and propose recovery for: Stale instructions",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.permissions",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AG.workflow"
+          ],
+          "objective": "Scope tool permissions and approval",
+          "failure": "Unauthorized action",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Scope tool permissions and approval",
+            "troubleshoot": "Diagnose and propose recovery for: Unauthorized action",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.review",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AG.sdd"
+          ],
+          "objective": "Independently validate generated code",
+          "failure": "Passing but inadequate test",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Independently validate generated code",
+            "troubleshoot": "Diagnose and propose recovery for: Passing but inadequate test",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.audit",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "AG.review"
+          ],
+          "objective": "Record provenance and change attribution",
+          "failure": "Untraceable change",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Record provenance and change attribution",
+            "troubleshoot": "Diagnose and propose recovery for: Untraceable change",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.injection",
+          "level": "essential",
+          "approach": "simulate",
+          "dependencies": [
+            "AG.permissions"
+          ],
+          "objective": "Treat retrieved instructions as untrusted",
+          "failure": "Prompt injection",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Treat retrieved instructions as untrusted",
+            "troubleshoot": "Diagnose and propose recovery for: Prompt injection",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.analytics",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "SEM.interfaces",
+            "AG.permissions"
+          ],
+          "objective": "Design read-only analytical tools",
+          "failure": "Write attempt",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Design read-only analytical tools",
+            "troubleshoot": "Diagnose and propose recovery for: Write attempt",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.mcp",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "AG.permissions"
+          ],
+          "objective": "Explain MCP clients, servers, tools and resources",
+          "failure": "Unexpected tool response",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Explain MCP clients, servers, tools and resources",
+            "troubleshoot": "Diagnose and propose recovery for: Unexpected tool response",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.eval",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "AG.review"
+          ],
+          "objective": "Create regression evaluation fixtures",
+          "failure": "Incorrect answer",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Create regression evaluation fixtures",
+            "troubleshoot": "Diagnose and propose recovery for: Incorrect answer",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.retries",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "AG.permissions"
+          ],
+          "objective": "Handle retries and action idempotency",
+          "failure": "Repeated side effect",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Handle retries and action idempotency",
+            "troubleshoot": "Diagnose and propose recovery for: Repeated side effect",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.traces",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "AG.eval"
+          ],
+          "objective": "Inspect latency, costs and traces",
+          "failure": "Tool timeout",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Inspect latency, costs and traces",
+            "troubleshoot": "Diagnose and propose recovery for: Tool timeout",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.planning",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "AG.decompose"
+          ],
+          "objective": "Separate planning and execution",
+          "failure": "Invalid plan",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Separate planning and execution",
+            "troubleshoot": "Diagnose and propose recovery for: Invalid plan",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.multiagent",
+          "level": "advanced",
+          "approach": "study",
+          "dependencies": [
+            "AG.planning"
+          ],
+          "objective": "Compare coordination architectures",
+          "failure": "Conflicting actions",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Conflicting actions",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "AG.remediation",
+          "level": "specialized",
+          "approach": "study",
+          "dependencies": [
+            "AG.traces"
+          ],
+          "objective": "Assess autonomous remediation controls",
+          "failure": "Unsafe repair",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Unsafe repair",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "GOV",
+      "title": "Data & AI Governance",
+      "competencies": [
+        {
+          "id": "GOV.ownership",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [],
+          "objective": "Assign ownership and stewardship",
+          "failure": "Orphaned dataset",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Assign ownership and stewardship",
+            "troubleshoot": "Diagnose and propose recovery for: Orphaned dataset",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.classification",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "GOV.ownership"
+          ],
+          "objective": "Classify sensitivity and access boundaries",
+          "failure": "Sensitive field exposed",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Classify sensitivity and access boundaries",
+            "troubleshoot": "Diagnose and propose recovery for: Sensitive field exposed",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.quality",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "GOV.ownership"
+          ],
+          "objective": "Specify quality dimensions and SLOs",
+          "failure": "Freshness breach",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Specify quality dimensions and SLOs",
+            "troubleshoot": "Diagnose and propose recovery for: Freshness breach",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.lineage",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "GOV.ownership"
+          ],
+          "objective": "Trace provenance and dependencies",
+          "failure": "Unknown source",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Trace provenance and dependencies",
+            "troubleshoot": "Diagnose and propose recovery for: Unknown source",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.change",
+          "level": "essential",
+          "approach": "build",
+          "dependencies": [
+            "GOV.ownership"
+          ],
+          "objective": "Define standards and change approval",
+          "failure": "Unapproved metric change",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Define standards and change approval",
+            "troubleshoot": "Diagnose and propose recovery for: Unapproved metric change",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.access",
+          "level": "essential",
+          "approach": "simulate",
+          "dependencies": [
+            "GOV.classification"
+          ],
+          "objective": "Apply least privilege and secrets handling",
+          "failure": "Overprivileged role",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Apply least privilege and secrets handling",
+            "troubleshoot": "Diagnose and propose recovery for: Overprivileged role",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.privacy",
+          "level": "essential",
+          "approach": "simulate",
+          "dependencies": [
+            "GOV.classification"
+          ],
+          "objective": "Explain minimization, retention and deletion",
+          "failure": "Expired record",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Explain minimization, retention and deletion",
+            "troubleshoot": "Diagnose and propose recovery for: Expired record",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.risk",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "GOV.classification"
+          ],
+          "objective": "Assess data and AI risks",
+          "failure": "Unmitigated risk",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Assess data and AI risks",
+            "troubleshoot": "Diagnose and propose recovery for: Unmitigated risk",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.incident",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "GOV.quality"
+          ],
+          "objective": "Practice incident response and root-cause analysis",
+          "failure": "Incorrect dashboard",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Practice incident response and root-cause analysis",
+            "troubleshoot": "Diagnose and propose recovery for: Incorrect dashboard",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.evidence",
+          "level": "intermediate",
+          "approach": "build",
+          "dependencies": [
+            "GOV.change"
+          ],
+          "objective": "Record audit evidence and decisions",
+          "failure": "Missing approval",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Record audit evidence and decisions",
+            "troubleshoot": "Diagnose and propose recovery for: Missing approval",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.assurance",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "GOV.risk",
+            "AG.eval"
+          ],
+          "objective": "Evaluate AI behavior and human oversight",
+          "failure": "Unsafe answer",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Evaluate AI behavior and human oversight",
+            "troubleshoot": "Diagnose and propose recovery for: Unsafe answer",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.policy",
+          "level": "intermediate",
+          "approach": "simulate",
+          "dependencies": [
+            "GOV.access"
+          ],
+          "objective": "Explain policy-as-code and automated controls",
+          "failure": "Policy bypass",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Explain policy-as-code and automated controls",
+            "troubleshoot": "Diagnose and propose recovery for: Policy bypass",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.frameworks",
+          "level": "intermediate",
+          "approach": "study",
+          "dependencies": [
+            "GOV.risk"
+          ],
+          "objective": "Compare NIST AI RMF and governance operating models",
+          "failure": "Unassigned risk",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Unassigned risk",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.regulation",
+          "level": "advanced",
+          "approach": "study",
+          "dependencies": [
+            "GOV.frameworks"
+          ],
+          "objective": "Identify EU AI Act and privacy obligations by context",
+          "failure": "Wrong applicability",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Wrong applicability",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        },
+        {
+          "id": "GOV.enterprise",
+          "level": "specialized",
+          "approach": "study",
+          "dependencies": [
+            "GOV.access"
+          ],
+          "objective": "Compare enterprise catalogs, IAM and compliance operations",
+          "failure": "Access drift",
+          "assessment": {
+            "understand": "Explain the objective and underlying guarantees.",
+            "implement": "Sketch a design and compare alternatives.",
+            "troubleshoot": "Diagnose and propose recovery for: Access drift",
+            "defend": "Justify the design, alternatives, limitations and validation evidence."
+          }
+        }
+      ]
+    }
+  ]
+}
