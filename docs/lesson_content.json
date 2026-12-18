@@ -1,27 +1,126 @@
 {
   "DE.requirements": {
-    "title": "Start with the business question",
-    "intro": "A reliable pipeline begins with a decision, not a technology. A source contract makes the expectations between producers and consumers explicit.",
+    "title": "From a business question to a data contract",
+    "intro": "You have joined SentinelCloud, a B2B cybersecurity SaaS company selling monthly and annual subscriptions. Your first assignment is to reconcile a disputed business metric.",
+    "scenario": {
+      "title": "A request from the CFO",
+      "quote": "Our Finance dashboard says November Monthly Recurring Revenue was $1.24 million, but Commercial reports $1.31 million. We need one reliable number before the board meeting. Can your data team fix this?",
+      "figures": [
+        {
+          "label": "Finance",
+          "value": "$1.24M"
+        },
+        {
+          "label": "Commercial",
+          "value": "$1.31M"
+        },
+        {
+          "label": "Difference",
+          "value": "$70,000"
+        }
+      ]
+    },
+    "flow": [
+      "Business question",
+      "Data requirements",
+      "Data contract",
+      "Engineering system"
+    ],
     "sections": [
       {
-        "heading": "Understand",
-        "text": "A business requirement describes the decision and its intended outcome. A data requirement translates that need into measurable expectations: which records, which grain, how fresh, how complete and who owns them. A source contract records the schema, keys, delivery expectations and what happens when those expectations fail."
+        "heading": "Three different requirements",
+        "text": "A business requirement describes the decision and desired outcome. A data requirement specifies what information is needed, at what grain and freshness. A source contract is an agreement between producer and consumer covering schema, keys, delivery, quality and failure handling."
       },
       {
-        "heading": "See the difference",
-        "text": "A request for a daily revenue dashboard is not yet a contract. A contract might require one record per invoice line, a stable invoice-line identifier, an agreed currency field and delivery by 08:00 UTC. These are illustrative expectations, not the final rules for our case."
+        "heading": "Candidate sources",
+        "text": "CRM: signed contracts, customer IDs, prices and effective dates. Billing: invoices, invoice lines and billing periods. Product: service activation and coverage status. Each records a different business event."
       },
       {
-        "heading": "Apply to our case",
-        "text": "Finance and Commercial disagree on monthly recurring revenue at a fictional cybersecurity SaaS company. Before writing SQL, establish which decision the metric supports and whether contracts or invoices represent the relevant business event."
+        "heading": "Grain and freshness",
+        "text": "Grain means what one record represents. For example, one invoice line is not one customer. Freshness describes how current the delivered data must be; a daily refresh is not proof that the source arrived."
       },
       {
         "heading": "Practice",
-        "text": "Draft a short business requirement and a source contract. Identify stakeholders, candidate sources, grain, keys, freshness and three acceptance criteria. Do not settle the MRR formula until you have clarified the business rules."
+        "text": "Write the CFO's business requirement in one sentence. Which source would you investigate first, and why? For that source, propose a grain, stable key, delivery deadline and three testable acceptance criteria. Record unresolved assumptions rather than choosing an MRR formula prematurely."
       },
       {
-        "heading": "Validate and defend",
-        "text": "Suppose the source delivery is missing at the agreed deadline. How would you detect it, communicate the impact and avoid publishing a misleading metric? Explain your assumptions and alternatives."
+        "heading": "Failure drill",
+        "text": "The source does not arrive by its agreed deadline. How would you detect the failure, communicate the impact and prevent a misleading dashboard? Bring your draft to the classroom for review."
+      }
+    ]
+  },
+  "AE.stakeholders": {
+    "title": "Align stakeholders around a metric",
+    "intro": "The CFO needs predictable recurring revenue. Sales counts signed contracts. Billing trusts issued invoices. All three may be answering different questions.",
+    "sections": [
+      {
+        "heading": "Separate decisions from measures",
+        "text": "A signed contract, an activated subscription, an invoice and a payment are different events. MRR is a normalized recurring revenue measure, not automatically cash collected or accounting revenue."
+      },
+      {
+        "heading": "Investigate the disagreement",
+        "text": "Consider an annual contract worth $12,000, a signed contract starting next month, a one-time setup fee and a cancellation effective mid-month. Which events should affect the November metric? The answer depends on the approved definition."
+      },
+      {
+        "heading": "Practice",
+        "text": "Prepare five questions for Finance, Sales and Billing. Draft a proposed metric definition including reporting date, eligible subscriptions, annual normalization, currency and exclusions. Mark each assumption requiring approval. Explain how you would reconcile the two existing totals."
+      },
+      {
+        "heading": "Interview challenge",
+        "text": "Two teams insist their numbers are correct. How would you establish a shared definition without destroying useful team-specific measures?"
+      }
+    ]
+  },
+  "AG.workflow": {
+    "title": "Work with an AI engineering agent",
+    "intro": "The metric disagreement is now a candidate engineering task. An agent can accelerate investigation, but cannot authorize business definitions.",
+    "flow": [
+      "Investigate",
+      "Specify",
+      "Plan",
+      "Approve",
+      "Implement",
+      "Test",
+      "Review"
+    ],
+    "sections": [
+      {
+        "heading": "Spec-driven development",
+        "text": "SDD makes intended behavior explicit before implementation. A small specification records the problem, constraints, acceptance criteria and unresolved decisions. The plan describes how to implement the approved specification."
+      },
+      {
+        "heading": "Bound the agent's work",
+        "text": "Give the agent relevant schemas, approved rules and synthetic examples. Start with read-only investigation. Require human approval before changes to production data, metric definitions or deployment."
+      },
+      {
+        "heading": "Practice",
+        "text": "Write a short instruction for an agent to investigate the MRR discrepancy. Specify allowed inputs, expected output, prohibited actions, and evidence it must provide. Draft two acceptance tests without asking the agent to solve the metric yet."
+      },
+      {
+        "heading": "Failure drill",
+        "text": "An agent returns plausible SQL and claims the totals reconcile, but provides no test results. What evidence would you require before accepting its work?"
+      }
+    ]
+  },
+  "GOV.ownership": {
+    "title": "Establish ownership and accountability",
+    "intro": "A reliable data product needs named people or roles accountable for its meaning, delivery and use.",
+    "sections": [
+      {
+        "heading": "Separate responsibilities",
+        "text": "A business metric owner approves its definition. A source owner is accountable for the source interface and delivery commitments. A data product owner is accountable for the published product. Engineers implement and operate controls; these roles may overlap in small teams."
+      },
+      {
+        "heading": "Make accountability operational",
+        "text": "Document who approves changes, receives alerts and decides whether a stale or incomplete metric can be published. A named owner without an escalation process is not enough."
+      },
+      {
+        "heading": "Practice",
+        "text": "Assign roles for the contracts source, billing source, MRR definition and dashboard. For a missed delivery and a disputed metric change, identify who investigates, who approves and who is notified. Add these decisions to your draft contract."
+      },
+      {
+        "heading": "Checkpoint",
+        "text": "Bring your business requirement, proposed metric rules, source contract, agent instructions and ownership decisions to the classroom. Defend them before we create the first dataset and SQL query."
       }
     ]
   }
