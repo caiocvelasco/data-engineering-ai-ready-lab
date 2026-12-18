@@ -3,7 +3,7 @@
 Updated: 2026-12-17
 
 ## Status
-Phase 1 — guided Quarto learning website implemented on review branch. No synthetic dataset, executable pipeline or deployment yet.
+Phase 1 — guided Quarto learning website implemented, locally previewed and merged into main. No synthetic dataset, executable pipeline or deployment yet.
 
 ## Decisions
 - Complete end-to-end lifecycle; DE and AE equally substantive.
@@ -15,14 +15,13 @@ Phase 1 — guided Quarto learning website implemented on review branch. No synt
 - Synthetic data only; no arbitrary public server-side code execution.
 
 ## Recently completed
-Foundational docs and approved curriculum design, including Lakehouse/Databricks coverage and SDD.
+Foundational docs and approved curriculum design, including Lakehouse/Databricks coverage and SDD. Guided website MVP merged in PR #2 (c20ac9c); learner approved homepage preview.
 
 ## Next actions
-1. Preview and smoke-test the guided Quarto website; merge review branch after validation.
-2. Specify Case 01 business question, stakeholders, sources, grain, metric and acceptance tests.
-3. Begin Session 01 with learner-led design and core SQL.
-4. Confirm DuckDB/dbt compatibility and build a walking skeleton.
-5. Add reusable case manifests and interactive exercises only when justified.
+1. Specify Case 01 business question, stakeholders, sources, grain, metric and acceptance tests.
+2. Begin Session 01 with learner-led design and core SQL.
+3. Confirm DuckDB/dbt compatibility and build a walking skeleton.
+4. Add reusable case manifests and interactive exercises only when justified.
 
 ## References
 [Architecture](docs/architecture.md), [curriculum](docs/curriculum.md), [knowledge map](docs/knowledge_map.yml), [methodology](docs/learning_methodology.md), [references](docs/references.md). Eye Security and Ostrom benchmarks remain in README.
@@ -31,7 +30,7 @@ Foundational docs and approved curriculum design, including Lakehouse/Databricks
 No runtime, CI, hosting/isolation tests, enterprise cloud or production CDC. Competency objectives and assessment prompts require lesson-level refinement; references are a starting catalogue, not a systematic vacancy census.
 
 ## Branch / deployment
-Default branch main; website review branch quarto-learning-mvp. Deployment: none.
+Default branch main; website PR #2 merged; no active website review required. Deployment: none.
 
 
-Website: three primary navigation items, six learning paths with prerequisite closure, guided lesson reader, optional canonical explorer and shared browser-local mastery. First authored lesson DE.requirements; remaining competencies are explicitly previews. Path sequences are provisional pedagogical choices. See docs/website.md. Runtime render/browser checks pending.
+Website: three primary navigation items, six learning paths with prerequisite closure, guided lesson reader, optional canonical explorer and shared browser-local mastery. First authored lesson DE.requirements; remaining competencies are explicitly previews. Path sequences are provisional pedagogical choices. See docs/website.md. Homepage locally previewed and approved by learner; comprehensive runtime/browser smoke tests remain pending.
