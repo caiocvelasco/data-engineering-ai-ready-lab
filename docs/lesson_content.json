@@ -1,0 +1,28 @@
+{
+  "DE.requirements": {
+    "title": "Start with the business question",
+    "intro": "A reliable pipeline begins with a decision, not a technology. A source contract makes the expectations between producers and consumers explicit.",
+    "sections": [
+      {
+        "heading": "Understand",
+        "text": "A business requirement describes the decision and its intended outcome. A data requirement translates that need into measurable expectations: which records, which grain, how fresh, how complete and who owns them. A source contract records the schema, keys, delivery expectations and what happens when those expectations fail."
+      },
+      {
+        "heading": "See the difference",
+        "text": "A request for a daily revenue dashboard is not yet a contract. A contract might require one record per invoice line, a stable invoice-line identifier, an agreed currency field and delivery by 08:00 UTC. These are illustrative expectations, not the final rules for our case."
+      },
+      {
+        "heading": "Apply to our case",
+        "text": "Finance and Commercial disagree on monthly recurring revenue at a fictional cybersecurity SaaS company. Before writing SQL, establish which decision the metric supports and whether contracts or invoices represent the relevant business event."
+      },
+      {
+        "heading": "Practice",
+        "text": "Draft a short business requirement and a source contract. Identify stakeholders, candidate sources, grain, keys, freshness and three acceptance criteria. Do not settle the MRR formula until you have clarified the business rules."
+      },
+      {
+        "heading": "Validate and defend",
+        "text": "Suppose the source delivery is missing at the agreed deadline. How would you detect it, communicate the impact and avoid publishing a misleading metric? Explain your assumptions and alternatives."
+      }
+    ]
+  }
+}

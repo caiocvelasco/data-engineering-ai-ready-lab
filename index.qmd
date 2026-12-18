@@ -1,68 +1,24 @@
 ---
-title: "From source systems to AI-ready data products"
+title: "Learn to build data systems."
 ---
-::: {.hero}
-**LEARN · BUILD · VALIDATE · DEFEND**
+::: {.editorial-hero}
+**THE DATA ENGINEERING & AI-READY DATA LAB**
 
-Design, operate and govern modern data systems. Learn the complete lifecycle through realistic synthetic business cases, with AI as an engineering assistant—not a substitute for understanding.
+From the first business question to trustworthy data products. A practical, guided learning journey for modern data professionals.
 
-[Explore the knowledge map](knowledge-map.qmd){.btn .btn-primary} [Start learning](learning-centre.qmd){.btn .btn-outline-primary}
+[Choose your learning path](learning-centre.qmd){.btn .btn-primary}
 :::
 
-## The reference architecture
+## One lifecycle. Many ways to learn.
 
-::: {.architecture}
-::: {.crosscut}
-**Agentic engineering:** Investigate → Plan → Approve → Build → Test → Review
-:::
-::: {.pipeline}
-::: {.stage}
-**01 · Business requirements**
-
-Decisions, stakeholders, contracts
-:::
-::: {.stage}
-**02 · Source systems**
-
-Databases, APIs, files, events
-:::
-::: {.stage}
-**03 · Ingestion & reliability**
-
-Batch, CDC, incremental loads, recovery
-:::
-::: {.stage}
-**04 · Storage & processing**
-
-Warehouses, lakes, lakehouses, orchestration
-:::
-::: {.stage}
-**05 · Analytics engineering**
-
-Models, transformations, tests
-:::
-::: {.stage}
-**06 · Semantic & context layer**
-
-Metrics, metadata, definitions
-:::
-::: {.stage}
-**07 · Consumption**
-
-Dashboards, applications, AI agents
-:::
-:::
-::: {.crosscut}
-**Data & AI governance:** Ownership · Quality · Lineage · Security · Auditability
-:::
+::: {.lifecycle-strip}
+Business needs → Sources → Ingestion → Storage → Models → Semantics → Consumption
 :::
 
-## Five connected tracks
+Engineering with AI and responsible governance run through every stage.
 
-<div id="track-overview" data-lab="overview" aria-live="polite">Loading curriculum…</div>
+## Learn by doing
 
-## Your learning loop
+Understand the concept, apply it to a synthetic business case, practice, validate and explain your decisions. Start small and deepen your understanding as you go.
 
-Understand → Design → Discuss → Implement → Validate → Defend → Publish.
-
-Start with a small working system and progressively introduce realistic constraints. Both Data Engineering and Analytics Engineering receive substantive coverage.
+[Explore the curriculum](knowledge-map.qmd) · [My progress](my-progress.qmd)

@@ -1,48 +1,8 @@
 ---
-title: "Learning Centre"
+title: "Choose your learning path"
 ---
-Learn in a spiral: build a minimal vertical slice first, then improve it as new concepts become relevant.
+Follow a guided sequence tailored to your goal. Shared prerequisites and mastery carry across paths.
 
-::: {.lesson-grid}
-::: {.lesson-card}
-### 01 · Business requirements & data contracts
+<div data-lab="paths" aria-live="polite">Loading learning paths…</div>
 
-**Ready to begin · 60–90 min**
-
-Define stakeholders, source entities, grain, metric and acceptance criteria.
-
-[Open Session 01](engineering-lab.qmd#session-01)
-:::
-::: {.lesson-card}
-### 02 · First vertical slice
-
-Planned · Synthetic source, ingestion, storage, SQL/dbt, tests and KPI.
-:::
-::: {.lesson-card}
-### 03 · Reliable data engineering
-
-Planned · Incremental loads, CDC, retries, backfills, orchestration and observability.
-:::
-::: {.lesson-card}
-### 04 · Trusted analytics engineering
-
-Planned · Dimensional models, history, dbt, data products and reconciliation.
-:::
-::: {.lesson-card}
-### 05 · AI-ready semantics
-
-Planned · Entities, metrics, metadata and governed query interfaces.
-:::
-::: {.lesson-card}
-### 06 · Agentic engineering
-
-Planned · Specification-driven development, scoped tools, evaluations and approvals.
-:::
-::: {.lesson-card}
-### 07 · Production readiness
-
-Planned · Failure drills, performance, cost and architecture defense.
-:::
-:::
-
-[Browse competencies and prerequisites](knowledge-map.qmd)
+[Explore all competencies instead](knowledge-map.qmd)

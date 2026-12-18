@@ -30,10 +30,36 @@ function card(c,mode,all){
  }
  return d;
 }
+async function journey(mode,all){
+ const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error("Missing "+url);return r.json();};
+ const {paths}=await get("docs/learning_paths.yml"), content=await get("docs/lesson_content.json");
+ const by=new Map(all.map(c=>[c.id,c]));
+ const url=(p,id)=>"journey.html?path="+encodeURIComponent(p.id)+(id?"&lesson="+encodeURIComponent(id):"");
+ const resume=p=>p.sequence.find(id=>status(id)===0)||p.sequence[0];
+ const button=(label,href)=>{const a=link(label,href);a.className="btn btn-primary";return a;};
+ if(mode==="paths"){
+ const grid=el("div",undefined,"path-list");
+ for(const p of paths){const b=el("section",undefined,"path-card");const n=p.sequence.filter(id=>status(id)>0).length;b.append(el("p",p.id==="ALL"?"COMPREHENSIVE PATH":"FOCUSED PATH","eyebrow"),el("h2",p.title),el("p",p.description),el("span",p.sequence.length+" competencies · "+n+" started","lab-meta"),button(n?"Continue learning":"Start learning",url(p,resume(p))));grid.append(b);}root.append(grid);return;
+ }
+ const params=new URLSearchParams(location.search),p=paths.find(p=>p.id===params.get("path"))||paths[0];
+ const id=p.sequence.includes(params.get("lesson"))?params.get("lesson"):resume(p),i=p.sequence.indexOf(id),c=by.get(id),lesson=content[id];
+ const layout=el("div",undefined,"journey-layout"),nav=el("nav",undefined,"journey-nav"),body=el("article",undefined,"lesson-body");
+ nav.setAttribute("aria-label","Learning path");nav.append(link("← All learning paths","learning-centre.html"),el("h3",p.title));
+ const meter=el("progress");meter.max=p.sequence.length;meter.value=p.sequence.filter(id=>status(id)>0).length;meter.setAttribute("aria-label","Competencies started");nav.append(meter);
+ for(const [j,k] of p.sequence.entries()){const a=link(String(j+1).padStart(2,"0")+" · "+(content[k]?.title||by.get(k).objective)+(status(k)>0?" ✓":""),url(p,k));if(k===id)a.setAttribute("aria-current","page");nav.append(a);}
+ body.append(el("p","LESSON "+(i+1)+" OF "+p.sequence.length+" · "+c.track,"eyebrow"),el("h2",lesson?.title||c.objective),el("p",c.level+" · "+c.approach,"lab-meta"));
+ if(lesson){body.append(el("p",lesson.intro));for(const s of lesson.sections)body.append(el("h3",s.heading),el("p",s.text));body.append(link("Open Session 01 practical brief","engineering-lab.html#session-01"));}
+ else{body.append(el("p","Lesson in preparation. The competency objectives below are a preview, not a completed lesson.","lesson-note"),el("h3","Learning objective"),el("p",c.objective));}
+ if(c.dependencies.length){const d=el("div");d.append(el("h3","Prerequisites"));for(const k of c.dependencies){d.append(link(by.get(k).objective,url(p,k)),el("br"));}body.append(d);}
+ const assessment=el("details",undefined,"lab-card");assessment.append(el("summary","Interview & self-assessment"));for(const [k,v] of Object.entries(c.assessment))assessment.append(el("h3",k),el("p",v));body.append(assessment);
+ const [label,s]=select("Your mastery",states.map((v,i)=>[String(i),v]));s.value=String(status(id));const msg=el("p","","lab-meta");s.addEventListener("change",()=>{msg.textContent=save(id,Number(s.value))?"Saved on this browser.":"Storage unavailable; change is temporary.";meter.value=p.sequence.filter(k=>status(k)>0).length;});body.append(label,msg);
+ const actions=el("div",undefined,"lesson-actions");if(i>0)actions.append(link("← Previous lesson",url(p,p.sequence[i-1])));else actions.append(link("← Learning paths","learning-centre.html"));if(i+1<p.sequence.length)actions.append(button("Next lesson →",url(p,p.sequence[i+1])));else actions.append(button("View progress","my-progress.html"));body.append(actions);layout.append(nav,body);root.append(layout);
+ }
 async function init(){
  const response=await fetch("docs/knowledge_map.yml");if(!response.ok)throw Error("Curriculum file unavailable");
  const map=await response.json();const all=map.tracks.flatMap(t=>t.competencies.map(c=>({...c,track:t.id})));
  const mode=root.dataset.lab;root.replaceChildren();
+ if(mode==="paths"||mode==="journey"){await journey(mode,all);return;}
  if(mode==="overview"){
  const grid=el("div",undefined,"track-grid");
  for(const t of map.tracks){const box=el("div",undefined,"lab-card");box.append(el("h3",t.title),el("p",t.competencies.length+" competencies"),link("Explore track","knowledge-map.html?track="+encodeURIComponent(t.id)));grid.append(box);}root.append(grid);return;

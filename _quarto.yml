@@ -8,23 +8,20 @@ project:
     - engineering-lab.qmd
     - interview-preparation.qmd
     - my-progress.qmd
+    - journey.qmd
   resources:
     - docs/knowledge_map.yml
     - assets/lab.js
+    - docs/learning_paths.yml
+    - docs/lesson_content.json
 website:
   title: "Data Engineering & AI-Ready Data Lab"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - href: knowledge-map.qmd
-        text: Knowledge Map
       - href: learning-centre.qmd
-        text: Learning Centre
-      - href: engineering-lab.qmd
-        text: Engineering Lab
-      - href: interview-preparation.qmd
-        text: Interview Preparation
+        text: Learn
       - href: my-progress.qmd
         text: My Progress
   page-footer: "Data Engineering & AI-Ready Data Lab · Synthetic learning environment"

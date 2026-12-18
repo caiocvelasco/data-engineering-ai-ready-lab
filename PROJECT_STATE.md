@@ -3,7 +3,7 @@
 Updated: 2026-12-17
 
 ## Status
-Phase 1 — initial Quarto learning website implemented on review branch. No synthetic dataset, executable pipeline or deployment yet.
+Phase 1 — guided Quarto learning website implemented on review branch. No synthetic dataset, executable pipeline or deployment yet.
 
 ## Decisions
 - Complete end-to-end lifecycle; DE and AE equally substantive.
@@ -18,7 +18,7 @@ Phase 1 — initial Quarto learning website implemented on review branch. No syn
 Foundational docs and approved curriculum design, including Lakehouse/Databricks coverage and SDD.
 
 ## Next actions
-1. Preview and smoke-test the six-page Quarto website; merge review branch after validation.
+1. Preview and smoke-test the guided Quarto website; merge review branch after validation.
 2. Specify Case 01 business question, stakeholders, sources, grain, metric and acceptance tests.
 3. Begin Session 01 with learner-led design and core SQL.
 4. Confirm DuckDB/dbt compatibility and build a walking skeleton.
@@ -34,4 +34,4 @@ No runtime, CI, hosting/isolation tests, enterprise cloud or production CDC. Com
 Default branch main; website review branch quarto-learning-mvp. Deployment: none.
 
 
-Website: six pages, canonical JSON-compatible YAML explorer, browser-local progress. See docs/website.md. Runtime render/browser checks pending.
+Website: three primary navigation items, six learning paths with prerequisite closure, guided lesson reader, optional canonical explorer and shared browser-local mastery. First authored lesson DE.requirements; remaining competencies are explicitly previews. Path sequences are provisional pedagogical choices. See docs/website.md. Runtime render/browser checks pending.
