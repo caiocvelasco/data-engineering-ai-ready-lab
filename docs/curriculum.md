@@ -1,35 +1,29 @@
-# Curriculum — Master Map v0
+# Curriculum — v1
 
-**Scope:** the complete modern data lifecycle, with substantive DE and AE coverage and no preference between them at platform level. Sequence is didactic, not a rigid prerequisite chain. Governance and agentic practices appear in each track from day one.
+Approved for initial development; revise from learner feedback. The [knowledge map](knowledge_map.yml) is the canonical competency inventory (JSON syntax, valid YAML 1.2). Five equally substantive tracks: DE, AE/data products, AI-ready semantics, agentic engineering, and governance. Agentic and governance habits begin on day one.
 
-| Track | What to master | Working outcome |
-|---|---|---|
-| 1. DE foundations | Business/source contracts, relational/files/API data, batch vs incremental, CDC concept, idempotency, backfill, validation, storage, orchestration | Reliable input to analytics |
-| 2. AE & data products | Stakeholder questions, SQL/CTEs/windows, grain, facts/dimensions, SCDs, dbt models/tests/docs/macros, performance, KPI definitions, dashboards | Trusted business data product |
-| 3. AI-ready data & semantics | Shared metrics, dimensions/entities, glossary, catalog/metadata, lineage, contracts, context/semantic interfaces | Governed analytical context |
-| 4. Agentic engineering & consumption | Repo instructions, plans and approvals, coding agents, tool permissions, read-only analytical access, prompt/answer evals, MCP foundations | Reviewable agent workflow and safely grounded answers |
-| 5. Data & AI governance | Quality SLOs, ownership, policy, access, privacy, audit, change management, incident response, evaluation/assurance | Defensible governance controls |
+## Mastery and implementation
+Essential: independently explain, implement and troubleshoot locally. Intermediate: operate and compare designs. Advanced: scale and lead design reviews. Specialized: deepen when relevant. Build means personally implement core logic; simulate means controlled production behavior; study means explain and defend without full infrastructure. These approaches span the learning journey, not the first slice.
 
-## Competence levels
-- **Essential:** independently explain, implement, verify and troubleshoot on a modest local stack.
-- **Intermediate:** make sound architectural trade-offs, operate multi-step pipelines, review others' work.
-- **Advanced:** scale, establish standards, coordinate stakeholders, guide design reviews.
-- **Specialized:** distributed Spark, large-scale event streaming, vendor-specific configurations, advanced cloud infrastructure; learn only when job/case requires it.
+## Progressive sequence
+1. Business decision, source contracts, grain, metric and acceptance criteria.
+2. First vertical slice: synthetic source, ingestion, storage, SQL/dbt, tests, KPI.
+3. Reliable DE: incremental loads, CDC simulation, retries, backfills, orchestration, observability.
+4. Trusted AE: dimensional models, history, dbt, data products and reconciliation.
+5. AI-ready semantics: entities, metrics, metadata, governed query interface.
+6. Agentic engineering: SDD, scoped tools, evaluations, approval and safe access.
+7. Production readiness: failure drills, cost/performance, architecture defense.
 
-## Reference job-to-skill map
-**Eye Security, Senior AE:** semantic layer; shared metric governance; stakeholder-driven data products; SQL/dbt; grain/SCD; data quality tracing; Snowflake/BI concepts; validated AI analytics; review/mentoring.
+This is a spiral, not a rigid track ordering. Use the dependency IDs in the map to sequence individual lessons. Assess understand, implement, troubleshoot and defend. Progress: not started / can explain / can implement and troubleshoot / can defend independently.
 
-**Ostrom, AE Power Trading:** heterogeneous ingestion (meters, weather, trading); SQL/Python; dbt or similar; pipelines and monitoring; energy-market analytics; Python dashboards; Git/tests/CI/CD; AI-assisted workflows.
+## MVP
+Python, SQL, DuckDB, Parquet, dbt Core; simple orchestration and logs; simulated CDC; explicit metric definitions and tested query interface; synthetic data only. Study enterprise cloud, Spark and Databricks; simulate Delta Lake concepts without claiming production parity. Introduce Quarto navigation first; defer Shiny until validated exercises need interaction.
 
-These are reference job descriptions, not proprietary internal architectures. Use separate realistic synthetic cases if needed.
+## Case selection
+Provisional Case 01: cybersecurity SaaS customer and service analytics (contracts, billing, customer state, incidents). E-commerce is a low-complexity alternative with strong transactional reconciliation; energy/trading offers rich temporal and heterogeneous sources but greater domain complexity; insurance offers history and claims reconciliation. These are qualitative teaching judgments, not empirical scores.
 
-## Early sequence (proposed)
-1. State the business decision and agree a KPI definition/grain.
-2. Inspect synthetic source systems, contracts and quality risks.
-3. Implement a minimal ingestion and storage flow with reproducibility and validation.
-4. Write initial SQL and a dbt model, then tests; trace the output back to the source.
-5. Revisit ingestion for incremental processing, CDC, idempotency, backfills and orchestration.
-6. Introduce semantic metadata, ownership and agent-assisted changes.
-7. Practice explaining alternatives and failure handling.
+## Session 01 — From a business question to a data contract
+60–90 minutes. Finance and commercial teams disagree on MRR. Identify decision and stakeholders; define source entities, keys, grain, timestamps and metric; inspect a small deterministic synthetic fixture; write and reconcile one query; discuss duplicate invoices and late contract changes. Learner proposes the design and core SQL before seeing a solution. Deliver business contract, source inventory, quality assertions and architecture rationale. No full pipeline required.
 
-Each lesson: understand → decide → implement → validate → defend. Pair practical tasks with short interview prompts.
+## Benchmarks
+Eye Security and Ostrom positions in README are illustrative, not curriculum boundaries. See [references](references.md).
