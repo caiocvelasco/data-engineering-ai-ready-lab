@@ -2,8 +2,8 @@
 title: "Learn to build data systems."
 page-layout: full
 ---
-::: {style="max-width: 1180px; margin: 0 auto;"}
-::: {.editorial-hero .home-hero}
+::: {style="max-width: 1060px; margin: 0 auto;"}
+::: {.editorial-hero .home-hero style="max-width: 960px;"}
 **THE DATA ENGINEERING & AI-READY DATA LAB**
 
 From business questions to trustworthy, AI-ready data products. Discover how the disciplines of modern data engineering fit together.
