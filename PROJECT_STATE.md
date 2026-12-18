@@ -37,3 +37,5 @@ Website: three primary navigation items, six learning paths with prerequisite cl
 
 ## Session 01 educational batch (pending review)
 Branch learning/session-01 authors DE.requirements, AE.stakeholders, AG.workflow and GOV.ownership around one MRR case. Guided navigation separates authored lessons from expandable planned competencies; canonical map, path sequences and mastery storage unchanged. Next: learner previews and attempts exercises, then approves requirements before synthetic fixture and SQL. Browser/render validation pending; no deployment.
+
+Learner preview feedback incorporated on learning/session-01: red discrepancy, source bullets, grain/key/freshness examples and integrated Learn/Practice views with browser-local answer drafts and copy export. Next checkpoint: preview revised interface and attempt lesson 01; runtime and clipboard tests pending.
