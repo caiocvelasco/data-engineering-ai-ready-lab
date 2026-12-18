@@ -1,26 +1,32 @@
 ---
 title: "Learn to build data systems."
 ---
-::: {.editorial-hero}
+::: {.editorial-hero .home-hero}
 **THE DATA ENGINEERING & AI-READY DATA LAB**
 
-From the first business question to trustworthy data products. A practical, guided learning journey for modern data professionals.
+From business questions to trustworthy, AI-ready data products. Learn the complete data lifecycle through guided, hands-on engineering.
 
 [Choose your learning path](learning-centre.qmd){.btn .btn-primary}
 :::
 
-## One lifecycle. Many ways to learn.
+## One lifecycle. Many ways to learn. {.home-section-title}
 
-::: {.lifecycle-strip}
-Business needs → Sources → Ingestion → Storage → Models → Semantics → Consumption
-:::
+<div class="home-system">
+  <div class="system-band"><strong>Agentic engineering</strong><span>Design · Build · Test · Review</span></div>
+  <div class="system-flow" aria-label="Data lifecycle">
+    <div><small>01</small><strong>Business</strong><span>Decisions</span></div>
+    <div><small>02</small><strong>Sources</strong><span>Contracts</span></div>
+    <div><small>03</small><strong>Ingestion</strong><span>Reliability</span></div>
+    <div><small>04</small><strong>Storage</strong><span>Processing</span></div>
+    <div><small>05</small><strong>Models</strong><span>Metrics</span></div>
+    <div><small>06</small><strong>Semantics</strong><span>Context</span></div>
+    <div><small>07</small><strong>Consumption</strong><span>People &amp; AI</span></div>
+  </div>
+  <div class="system-band"><strong>Data &amp; AI governance</strong><span>Quality · Ownership · Security · Trust</span></div>
+</div>
 
-::: {.lifecycle-principle}
-**Engineering with AI and responsible governance run through every stage.**
-:::
-
-## Learn by doing
-
-Understand the concept, apply it to a synthetic business case, practice, validate and explain your decisions. Start small and deepen your understanding as you go.
+::: {.home-method}
+**Learn by doing.** Understand → Apply → Practice → Validate → Defend.
 
 [Explore the curriculum](knowledge-map.qmd) · [My progress](my-progress.qmd)
+:::
