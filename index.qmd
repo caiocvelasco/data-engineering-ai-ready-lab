@@ -1,0 +1,68 @@
+---
+title: "From source systems to AI-ready data products"
+---
+::: {.hero}
+**LEARN · BUILD · VALIDATE · DEFEND**
+
+Design, operate and govern modern data systems. Learn the complete lifecycle through realistic synthetic business cases, with AI as an engineering assistant—not a substitute for understanding.
+
+[Explore the knowledge map](knowledge-map.qmd){.btn .btn-primary} [Start learning](learning-centre.qmd){.btn .btn-outline-primary}
+:::
+
+## The reference architecture
+
+::: {.architecture}
+::: {.crosscut}
+**Agentic engineering:** Investigate → Plan → Approve → Build → Test → Review
+:::
+::: {.pipeline}
+::: {.stage}
+**01 · Business requirements**
+
+Decisions, stakeholders, contracts
+:::
+::: {.stage}
+**02 · Source systems**
+
+Databases, APIs, files, events
+:::
+::: {.stage}
+**03 · Ingestion & reliability**
+
+Batch, CDC, incremental loads, recovery
+:::
+::: {.stage}
+**04 · Storage & processing**
+
+Warehouses, lakes, lakehouses, orchestration
+:::
+::: {.stage}
+**05 · Analytics engineering**
+
+Models, transformations, tests
+:::
+::: {.stage}
+**06 · Semantic & context layer**
+
+Metrics, metadata, definitions
+:::
+::: {.stage}
+**07 · Consumption**
+
+Dashboards, applications, AI agents
+:::
+:::
+::: {.crosscut}
+**Data & AI governance:** Ownership · Quality · Lineage · Security · Auditability
+:::
+:::
+
+## Five connected tracks
+
+<div id="track-overview" data-lab="overview" aria-live="polite">Loading curriculum…</div>
+
+## Your learning loop
+
+Understand → Design → Discuss → Implement → Validate → Defend → Publish.
+
+Start with a small working system and progressively introduce realistic constraints. Both Data Engineering and Analytics Engineering receive substantive coverage.

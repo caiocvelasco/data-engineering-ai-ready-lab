@@ -1,0 +1,6 @@
+---
+title: "My Progress"
+---
+Track your own mastery, not merely lesson completion. Progress is stored in this browser only, with no account or server. It does not synchronize across devices. Clearing browser data removes it.
+
+<div data-lab="progress" aria-live="polite">Loading progress…</div>

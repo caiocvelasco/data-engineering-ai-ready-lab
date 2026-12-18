@@ -1,0 +1,39 @@
+---
+title: "Engineering Lab"
+---
+## Case 01 · Cybersecurity SaaS
+
+**Provisional synthetic case.** Finance and commercial teams disagree on monthly recurring revenue (MRR). The goal is to define a trusted metric and eventually trace it from source systems to governed consumption.
+
+Potential source entities: customers, contracts, invoices and service incidents. No real company data is used.
+
+## Session 01 {#session-01}
+
+**From a business question to a data contract · 60–90 minutes**
+
+::: {.callout-note}
+The learner proposes the design and writes the core SQL. The reference solution is deliberately not provided.
+:::
+
+### Your tasks
+
+1. Identify the decision, stakeholders and success criteria.
+2. Propose source entities, primary keys, grain and relevant timestamps.
+3. Specify MRR, including currency, contract changes and exclusions.
+4. Define quality assertions and acceptance tests before implementation.
+5. Inspect a small deterministic fixture and write a reconciliation query during the guided session.
+6. Explain how duplicate invoices and late contract changes affect the result.
+
+### Expected deliverables
+
+Business contract, source inventory, quality assertions, SQL reconciliation and architecture rationale.
+
+### Preparation
+
+Bring a local Python environment and a SQL editor. The fixture and exact business contract will be agreed in the hands-on session; no pipeline or dataset is implemented yet.
+
+[Review the knowledge map](knowledge-map.qmd) · [Assess your understanding](interview-preparation.qmd)
+
+## Future cases
+
+E-commerce, energy/trading and insurance remain candidates. Each will reuse the same learning framework.

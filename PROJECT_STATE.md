@@ -3,7 +3,7 @@
 Updated: 2026-12-17
 
 ## Status
-Phase 0 — curriculum v1 approved for initial development. No application, synthetic dataset, executable pipeline, tests or deployment yet.
+Phase 1 — initial Quarto learning website implemented on review branch. No synthetic dataset, executable pipeline or deployment yet.
 
 ## Decisions
 - Complete end-to-end lifecycle; DE and AE equally substantive.
@@ -18,7 +18,7 @@ Phase 0 — curriculum v1 approved for initial development. No application, synt
 Foundational docs and approved curriculum design, including Lakehouse/Databricks coverage and SDD.
 
 ## Next actions
-1. Build lightweight Quarto navigation and knowledge map explorer from canonical data.
+1. Preview and smoke-test the six-page Quarto website; merge review branch after validation.
 2. Specify Case 01 business question, stakeholders, sources, grain, metric and acceptance tests.
 3. Begin Session 01 with learner-led design and core SQL.
 4. Confirm DuckDB/dbt compatibility and build a walking skeleton.
@@ -31,5 +31,7 @@ Foundational docs and approved curriculum design, including Lakehouse/Databricks
 No runtime, CI, hosting/isolation tests, enterprise cloud or production CDC. Competency objectives and assessment prompts require lesson-level refinement; references are a starting catalogue, not a systematic vacancy census.
 
 ## Branch / deployment
-Default branch main; curriculum-v1 documentation PR for review. Deployment: none.
+Default branch main; website review branch quarto-learning-mvp. Deployment: none.
 
+
+Website: six pages, canonical JSON-compatible YAML explorer, browser-local progress. See docs/website.md. Runtime render/browser checks pending.

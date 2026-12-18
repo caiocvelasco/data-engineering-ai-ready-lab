@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - knowledge-map.qmd
+    - learning-centre.qmd
+    - engineering-lab.qmd
+    - interview-preparation.qmd
+    - my-progress.qmd
+  resources:
+    - docs/knowledge_map.yml
+    - assets/lab.js
+website:
+  title: "Data Engineering & AI-Ready Data Lab"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: knowledge-map.qmd
+        text: Knowledge Map
+      - href: learning-centre.qmd
+        text: Learning Centre
+      - href: engineering-lab.qmd
+        text: Engineering Lab
+      - href: interview-preparation.qmd
+        text: Interview Preparation
+      - href: my-progress.qmd
+        text: My Progress
+  page-footer: "Data Engineering & AI-Ready Data Lab · Synthetic learning environment"
+format:
+  html:
+    theme: cosmo
+    css: assets/styles.css
+    toc: false
+    include-after-body: assets/scripts.html
