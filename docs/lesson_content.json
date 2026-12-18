@@ -16,7 +16,8 @@
         },
         {
           "label": "Difference",
-          "value": "$70,000"
+          "value": "$70,000",
+          "tone": "negative"
         }
       ]
     },
@@ -33,21 +34,104 @@
       },
       {
         "heading": "Candidate sources",
-        "text": "CRM: signed contracts, customer IDs, prices and effective dates. Billing: invoices, invoice lines and billing periods. Product: service activation and coverage status. Each records a different business event."
+        "items": [
+          "CRM — Signed contracts, customer IDs, prices and effective dates.",
+          "Billing — Invoices, invoice lines and billing periods.",
+          "Product — Service activation and coverage status."
+        ]
       },
       {
-        "heading": "Grain and freshness",
-        "text": "Grain means what one record represents. For example, one invoice line is not one customer. Freshness describes how current the delivered data must be; a daily refresh is not proof that the source arrived."
+        "heading": "What is grain?",
+        "text": "Grain describes what one row represents. A customer can have multiple subscriptions.",
+        "tables": [
+          {
+            "caption": "Customers — one row per customer",
+            "columns": [
+              "customer_id",
+              "name"
+            ],
+            "rows": [
+              [
+                "C001",
+                "Acme"
+              ],
+              [
+                "C002",
+                "Globex"
+              ]
+            ]
+          },
+          {
+            "caption": "Subscriptions — one row per subscription",
+            "columns": [
+              "subscription_id",
+              "customer_id",
+              "monthly_price"
+            ],
+            "rows": [
+              [
+                "S001",
+                "C001",
+                "$500"
+              ],
+              [
+                "S002",
+                "C001",
+                "$300"
+              ],
+              [
+                "S003",
+                "C002",
+                "$200"
+              ]
+            ]
+          }
+        ],
+        "takeaway": "Counting subscription rows gives three subscriptions, not three customers."
       },
       {
-        "heading": "Practice",
-        "text": "Write the CFO's business requirement in one sentence. Which source would you investigate first, and why? For that source, propose a grain, stable key, delivery deadline and three testable acceptance criteria. Record unresolved assumptions rather than choosing an MRR formula prematurely."
+        "heading": "What is freshness?",
+        "text": "Freshness describes how up to date the available data is. A refresh timestamp alone does not establish freshness.",
+        "tables": [
+          {
+            "caption": "Example — all times UTC",
+            "columns": [
+              "Event",
+              "Time"
+            ],
+            "rows": [
+              [
+                "Latest complete source cutoff",
+                "06:00"
+              ],
+              [
+                "Delivery due",
+                "08:00"
+              ],
+              [
+                "Dashboard read",
+                "10:00"
+              ]
+            ]
+          }
+        ],
+        "takeaway": "At 10:00 the data is four hours old, even if the dashboard has just refreshed."
       },
       {
-        "heading": "Failure drill",
-        "text": "The source does not arrive by its agreed deadline. How would you detect the failure, communicate the impact and prevent a misleading dashboard? Bring your draft to the classroom for review."
+        "heading": "What is a key?",
+        "text": "A key identifies a record at its declared grain. For example, subscription_id identifies a subscription; customer_id can repeat in the subscriptions table."
       }
-    ]
+    ],
+    "practice": {
+      "title": "Investigate the MRR discrepancy",
+      "prompts": [
+        "Describe the CFO's business requirement in one sentence.",
+        "Which source would you investigate first, and why?",
+        "Propose its grain, stable key and delivery deadline.",
+        "Write three testable acceptance criteria and list unresolved assumptions.",
+        "The delivery is missing. How do you detect, communicate and handle it?"
+      ]
+    }
   },
   "AE.stakeholders": {
     "title": "Align stakeholders around a metric",
@@ -62,14 +146,18 @@
         "text": "Consider an annual contract worth $12,000, a signed contract starting next month, a one-time setup fee and a cancellation effective mid-month. Which events should affect the November metric? The answer depends on the approved definition."
       },
       {
-        "heading": "Practice",
-        "text": "Prepare five questions for Finance, Sales and Billing. Draft a proposed metric definition including reporting date, eligible subscriptions, annual normalization, currency and exclusions. Mark each assumption requiring approval. Explain how you would reconcile the two existing totals."
-      },
-      {
         "heading": "Interview challenge",
         "text": "Two teams insist their numbers are correct. How would you establish a shared definition without destroying useful team-specific measures?"
       }
-    ]
+    ],
+    "practice": {
+      "title": "Apply what you learned",
+      "prompts": [
+        "Prepare five stakeholder questions.",
+        "Draft metric rules: reporting date, eligibility, annual normalization, currency and exclusions. Mark assumptions.",
+        "How would you reconcile the two totals and resolve disagreement?"
+      ]
+    }
   },
   "AG.workflow": {
     "title": "Work with an AI engineering agent",
@@ -91,16 +179,16 @@
       {
         "heading": "Bound the agent's work",
         "text": "Give the agent relevant schemas, approved rules and synthetic examples. Start with read-only investigation. Require human approval before changes to production data, metric definitions or deployment."
-      },
-      {
-        "heading": "Practice",
-        "text": "Write a short instruction for an agent to investigate the MRR discrepancy. Specify allowed inputs, expected output, prohibited actions, and evidence it must provide. Draft two acceptance tests without asking the agent to solve the metric yet."
-      },
-      {
-        "heading": "Failure drill",
-        "text": "An agent returns plausible SQL and claims the totals reconcile, but provides no test results. What evidence would you require before accepting its work?"
       }
-    ]
+    ],
+    "practice": {
+      "title": "Apply what you learned",
+      "prompts": [
+        "Draft agent instructions: allowed inputs, expected output, prohibited actions and evidence.",
+        "Write two acceptance tests.",
+        "What evidence would you require before accepting generated SQL?"
+      ]
+    }
   },
   "GOV.ownership": {
     "title": "Establish ownership and accountability",
@@ -113,15 +201,15 @@
       {
         "heading": "Make accountability operational",
         "text": "Document who approves changes, receives alerts and decides whether a stale or incomplete metric can be published. A named owner without an escalation process is not enough."
-      },
-      {
-        "heading": "Practice",
-        "text": "Assign roles for the contracts source, billing source, MRR definition and dashboard. For a missed delivery and a disputed metric change, identify who investigates, who approves and who is notified. Add these decisions to your draft contract."
-      },
-      {
-        "heading": "Checkpoint",
-        "text": "Bring your business requirement, proposed metric rules, source contract, agent instructions and ownership decisions to the classroom. Defend them before we create the first dataset and SQL query."
       }
-    ]
+    ],
+    "practice": {
+      "title": "Apply what you learned",
+      "prompts": [
+        "Assign owners for contracts, billing, metric and dashboard.",
+        "For missed delivery and disputed metric changes, who investigates, approves and is notified?",
+        "Summarize your contract and outstanding decisions."
+      ]
+    }
   }
 }
