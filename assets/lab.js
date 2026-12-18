@@ -73,7 +73,7 @@ async function init(){
  const overview=el("div"),count=el("p",undefined,"lab-count"),list=el("div");
  if(mode==="progress"){
  root.append(overview);
- const refresh=()=>{overview.replaceChildren();for(const t of map.tracks){const n=t.competencies.filter(c=>status(c.id)>0).length,mastered=t.competencies.filter(c=>status(c.id)===3).length;const b=el("div",undefined,"lab-card"),p=el("progress");p.max=t.competencies.length;p.value=mastered;p.setAttribute("aria-label",t.title+" independently defended");b.append(el("strong",t.title),el("p",n+" started · "+mastered+" independently defended / "+t.competencies.length),p);overview.append(b);}};refresh();document.addEventListener("lab-progress",refresh);
+ const refresh=()=>{overview.replaceChildren();for(const t of map.tracks){const n=t.competencies.filter(c=>status(c.id)>0).length,mastered=t.competencies.filter(c=>status(c.id)===3).length;const b=el("div",undefined,"lab-card"),p=el("progress");p.max=t.competencies.length;p.value=mastered;p.setAttribute("aria-label",t.title+" independently defended");b.append(el("strong",t.title),el("p",n+" started · "+mastered+" independently defended / "+t.competencies.length),p);overview.append(b);}};refresh();document.addEventListener("lab-progress",refresh);return;
  }
  root.append(controls,count,list);
  const initial=new URLSearchParams(location.search).get("track");if(map.tracks.some(t=>t.id===initial))ts.value=initial;

@@ -15,7 +15,9 @@ From the first business question to trustworthy data products. A practical, guid
 Business needs → Sources → Ingestion → Storage → Models → Semantics → Consumption
 :::
 
-Engineering with AI and responsible governance run through every stage.
+::: {.lifecycle-principle}
+**Engineering with AI and responsible governance run through every stage.**
+:::
 
 ## Learn by doing
 
