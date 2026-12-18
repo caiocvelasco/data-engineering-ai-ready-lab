@@ -9,19 +9,19 @@ From business questions to trustworthy, AI-ready data products. Learn the comple
 [Choose your learning path](learning-centre.qmd){.btn .btn-primary}
 :::
 
-## One lifecycle. Many ways to learn. {.home-section-title}
+## The complete data lifecycle {.home-section-title}
 
 ```{=html}
 <div class="home-system">
   <div class="system-band"><strong>Agentic engineering</strong><span>Design · Build · Test · Review</span></div>
   <div class="system-flow" aria-label="Data lifecycle">
-    <div><small>01</small><strong>Business</strong><span>Decisions</span></div>
-    <div><small>02</small><strong>Sources</strong><span>Contracts</span></div>
-    <div><small>03</small><strong>Ingestion</strong><span>Reliability</span></div>
-    <div><small>04</small><strong>Storage</strong><span>Processing</span></div>
-    <div><small>05</small><strong>Models</strong><span>Metrics</span></div>
-    <div><small>06</small><strong>Semantics</strong><span>Context</span></div>
-    <div><small>07</small><strong>Consumption</strong><span>People &amp; AI</span></div>
+    <div><small>01</small><strong>Business</strong></div>
+    <div><small>02</small><strong>Sources</strong></div>
+    <div><small>03</small><strong>Ingestion</strong></div>
+    <div><small>04</small><strong>Storage</strong></div>
+    <div><small>05</small><strong>Models</strong></div>
+    <div><small>06</small><strong>Semantics</strong></div>
+    <div><small>07</small><strong>Consumption</strong></div>
   </div>
   <div class="system-band"><strong>Data &amp; AI governance</strong><span>Quality · Ownership · Security · Trust</span></div>
 </div>
@@ -29,7 +29,7 @@ From business questions to trustworthy, AI-ready data products. Learn the comple
 
 
 ::: {.home-method}
-**Learn by doing.** Understand → Apply → Practice → Validate → Defend.
+**Choose your focus, learn by doing.** Follow the entire lifecycle or specialize in one discipline.
 
 [Explore the curriculum](knowledge-map.qmd) · [My progress](my-progress.qmd)
 :::
