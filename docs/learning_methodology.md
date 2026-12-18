@@ -1,31 +1,22 @@
 # Learning Methodology
 
-The first student is the author, preparing to work confidently across the modern data lifecycle, with a personal preference for Analytics Engineering roles. The platform is a second-order output of the learning journey.
+The author is the first student. Independent engineering understanding comes before platform development.
 
 ## Session protocol
-1. **Business problem:** name a real decision, user and success criterion.
-2. **Understand:** shortest useful explanation of relevant concepts.
-3. **Design:** student proposes schema, grain, models, failure handling and trade-offs.
-4. **Build:** student writes core SQL/Python/dbt; AI is used transparently for assistance, mechanical work and feedback.
-5. **Validate:** execute tests and independent reconciliation; include failure injection and edge cases.
-6. **Defend:** practice a concise interview-style architecture explanation and follow-up questions.
-7. **Publish:** turn validated concepts into reusable lessons, exercises and a reference implementation.
+1. Business problem: decision, stakeholder, success criterion.
+2. Understand: shortest useful explanation.
+3. Design: learner proposes schema, grain, trade-offs and failure handling.
+4. Specify: record requirements, constraints, acceptance tests and technical plan.
+5. Build: learner writes core SQL/Python/dbt; label AI assistance.
+6. Validate: independent reconciliation, tests, failure injection and edge cases.
+7. Defend: oral architecture explanation and follow-up questions.
+8. Publish: validated lessons, exercises and reference implementation.
 
-## Agentic development standard
-Investigate → plan → human approval → implement → test → review. Keep changes understandable; record key decisions. Assess AI-generated code against tests and expected outputs.
-
-## Interview dimensions
-- Clarifying business and stakeholder requirements.
-- Identifying grain, entities, metrics and semantic definitions.
-- Writing and explaining robust SQL and dbt logic.
-- Ensuring data quality, lineage and reproducibility.
-- Designing source extraction, ingestion, CDC, storage, processing and orchestration; explaining reliability and recovery trade-offs.
-- Debugging incidents and discussing performance/cost.
-- Explaining safe AI use and governance.
-- Communicating an architecture and negotiating trade-offs.
+## Spec-Driven Development (SDD)
+Investigate → specify → plan → human approval → bounded tasks → implement → test → review. Keep specifications proportional to complexity; update them when requirements change. Do not treat generated code or passing tests alone as proof. GitHub Spec Kit is an optional reference, not a mandatory dependency.
 
 ## Assessment
-Use short oral prompts, code reviews, scenario questions and reproducible synthetic challenges. Don't reward running code alone: require explanations and evidence that outputs are correct.
+Use the competency map's four dimensions: understand, implement, troubleshoot, defend. Record evidence and gaps. Cover requirements, source systems, ingestion, CDC, storage, processing, orchestration, modeling, SQL/dbt, semantics, reliability, performance, cost, governance and safe AI use. Do not solve core exercises before the learner attempts them.
 
 ## MVP guardrail
-Build one narrow end-to-end case before investing in a rich interactive web interface. Preserve a path to additional independent synthetic use cases.
+Build one narrow vertical slice before rich interactive UI. Synthetic data only; separate public read-only learning experience from local executable exercises.
