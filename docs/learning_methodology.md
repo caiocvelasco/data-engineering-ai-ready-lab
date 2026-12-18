@@ -20,3 +20,7 @@ Use the competency map's four dimensions: understand, implement, troubleshoot, d
 
 ## MVP guardrail
 Build one narrow vertical slice before rich interactive UI. Synthetic data only; separate public read-only learning experience from local executable exercises.
+
+## Instruction–practice alignment
+
+Every required practice exercise and assessment must be solvable using concepts, techniques and tools already taught in the current lesson or its explicit prerequisites. Introduce and explain new material, demonstrate it with a worked example, then ask the learner to apply it independently in a different scenario. Increase difficulty through reasoning, transfer and combinations of previously taught competencies, not through unexplained prerequisites. Provide necessary business context and data assumptions. If a required concept has not yet been taught, teach it first or defer the exercise. Optional exploratory questions may invite hypotheses but must not assess untaught knowledge. Review each exercise against the preceding learning material before publication.
