@@ -34,3 +34,7 @@ Default branch main; website PR #2 merged; no active website review required. De
 
 
 Website: three primary navigation items, six learning paths with prerequisite closure, guided lesson reader, optional canonical explorer and shared browser-local mastery. First authored lesson DE.requirements; remaining competencies are explicitly previews. Path sequences are provisional pedagogical choices. See docs/website.md. Homepage locally previewed and approved by learner; comprehensive runtime/browser smoke tests remain pending.
+
+## Approved curriculum extension (2026-12-19)
+
+Preserve five tracks. The future Enterprise AI Data Assistant extends the CFO case with RAG/search, MCP, agents, LangGraph, multi-agent workflows, knowledge graphs and MLflow evaluation; introductory A2A and CopilotKit. See docs/curriculum.md for scope and docs/references.md for the three foundational books and mandatory lesson-level web research. Pending lesson development and competency-map refinement; no runtime implementation in this documentation change.
