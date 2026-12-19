@@ -27,3 +27,7 @@ Provisional Case 01: cybersecurity SaaS customer and service analytics (contract
 
 ## Benchmarks
 Eye Security and Ostrom positions in README are illustrative, not curriculum boundaries. See [references](references.md).
+
+## Approved future extension — Enterprise AI Data Assistant
+
+Extend the existing CFO case, not a new track or repository. Distinguish AI-assisted engineering (including SDD) from engineering for AI. After trusted data and semantic foundations, incrementally build document RAG (embeddings, semantic/hybrid search, citations), governed metric access through a simple MCP server, a tool-using agent and controlled LangGraph workflow, and a small multi-agent example. Teach LangChain core components, MLflow tracing/evaluation, and a small knowledge graph example. Explain A2A interoperability and CopilotKit's UI role without requiring advanced implementation. Prioritize RAG, MCP, agents, LangGraph and search; intermediate exposure to the other components. Include permissions, prompt injection defenses, evidence, evaluation, auditability and human approval where appropriate. Compare simpler non-agentic alternatives. Use synthetic data and align practice with concepts already taught. Refine the canonical competency map when authoring these lessons; this is approved scope, not completed implementation.
