@@ -25,3 +25,7 @@ Starting reading list; verify version-specific behavior when teaching each lesso
 - EU AI Act: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 
 Hiring benchmarks: Eye Security and Ostrom links in README. Validate against additional DE/AE roles and production incidents as lessons are developed.
+
+## Foundational bibliography and lesson sourcing
+
+Learner-provided project PDFs: Chip Huyen, AI Engineering: Building Applications with Foundation Models (primary AI engineering reference); Joe Reis and Matt Housley, Fundamentals of Data Engineering (DE lifecycle and architecture); Rui Machado and Hélder Russa, Analytics Engineering with SQL and dbt (modeling, transformation, testing and semantics). Cite relevant chapters/sections in original lessons; do not redistribute the PDFs. For every lesson, research and verify current authoritative web resources, official specifications/documentation and reputable research or educational material. Include selected videos/podcasts when useful. Prefer durable concepts over framework-specific recipes; verify versions and links at lesson authoring time.
